@@ -1,7 +1,10 @@
 ---------------------------------------- PARAMETERS ----------------------------------------
 
+"description": - For some reason it wasn't in the original .txt file
+	Adds an custom description for your guard, recomended to use this in pair with "show_parameters" to keep description box clean
+
 "lives_amount": - W.I.P Lives aren't getting changed yet
-	The amoun of lives you want your guard to have.
+	The amount of lives you want your guard to have.
 
 "animatronics":
 	Your starting roster of animatronics. Defaults to [ 16 ] (the Marionette). Every extra animatronic added will lower the round 1 quota by 1, so be sure to modify "starting_quota_increase" if you want to force the player to take on more animatronics.

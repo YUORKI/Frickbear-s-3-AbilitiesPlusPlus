@@ -36,6 +36,7 @@
 	"ability": 1,
 	"fld_parameters":
 	{
+		//"description":               "Remove the // for this parameter to work",
 		"lives_amount": 	     3,
 		"animatronics":              [ 16 ],
 		"unkillable_animatronics":   [ ],
