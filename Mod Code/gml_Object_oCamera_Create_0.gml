@@ -391,13 +391,28 @@ function spawn_starter_items()
     alarm[0] = 30;
 }
 
-if ((guard_ability(UnknownEnum.Value_8) || guard_ability(UnknownEnum.Value_19) || guard_ability(UnknownEnum.Value_30)) && !FredbearMode)
+if ((guard_ability(UnknownEnum.Value_19) || guard_ability(UnknownEnum.Value_8)) && !instance_exists(oFredbear))
 { 
     if (global.Night == "Endless")
         global.ProgressToMake = round(((global.GuardParameters.point_goal_base + (global.GuardParameters.point_goal_nightly * (global.EndlessRound - 1))) * 3) / global.NightSpeedup);
     else
         global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
 }
+
+if (guard_ability(UnknownEnum.Value_30) && !FredbearMode)
+{ 
+    var StarterPicks = floor(lerp(3, 5, global.Difficulty / 4));
+    var PerRoundPicks = lerp(1, 3, global.Difficulty / 4);
+    StarterPicks += global.GuardParameters.starting_quota_increase;
+    PerRoundPicks += global.GuardParameters.nightly_quota_increase;
+    var AnimatronicsByNow = (StarterPicks + 1 + ceil((global.EndlessRound - 1) * PerRoundPicks)) - (array_length(global.EndlessInventory.WhackedChars) - global.EndlessInventory.MarkiplierPoints);
+
+    if (global.Night == "Endless")
+        global.ProgressToMake = round(max(AnimatronicsByNow - array_length(global.AllTimeSalvages), 0) / global.NightSpeedup);
+    else
+        global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
+}
+
 
 if (has_upgrade(UnknownEnum.Value_1))
     global.Power += 25;
