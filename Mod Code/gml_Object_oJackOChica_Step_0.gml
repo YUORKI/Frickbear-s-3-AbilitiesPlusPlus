@@ -55,6 +55,7 @@ if (HeadTurning)
     
     if (CurSpeed_HeadB < 0 && HeadTurned)
     {
+        BlockedAnimatronic()
         HeadTurned = false;
         HeadTurning = false;
     }

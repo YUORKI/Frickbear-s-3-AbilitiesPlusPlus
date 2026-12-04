@@ -1,5 +1,6 @@
 var ID = UnknownEnum.Value_4;
 var AI = global.AILevels[ID];
+var DefeatedCount = 0;
 
 if (global.CamUp && Mode == "WaitForCam")
     Mode = "Wait";
@@ -55,6 +56,7 @@ else if (Mode == "Active")
     
     if (wearing_mask())
         Mode = "Fadeout";
+        DefeatedCount += 1;
 }
 else if (Mode == "Fadeout")
 {
@@ -76,6 +78,12 @@ if (FredSuit != undefined)
 {
     with (FredSuit)
         sprite_index = other.SPRITE_Office;
+}
+
+if (DefeatedCount == 5)
+{
+    BlockedAnimatronic()
+    DefeatedCount = 0;
 }
 
 enum UnknownEnum

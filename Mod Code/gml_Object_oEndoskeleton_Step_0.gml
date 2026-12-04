@@ -1,5 +1,6 @@
 var ID = UnknownEnum.Value_5;
 var AI = global.AILevels[ID];
+var DefeatedCount = 0;
 
 if (AI == 0)
     Frame = 0;
@@ -80,7 +81,8 @@ switch (Mode)
             RandomValue = random_range(0.75, 1.25);
             clear_window(ID);
         }
-        
+
+        DefeatedCount += 1;        
         SpriteFrame = max(SpriteFrame - 0.26666666666666666, 0);
         break;
     
@@ -106,6 +108,12 @@ with (Body)
         y += ((other.TargetY - y) / 16);
     else if (y < other.TargetY)
         y += (((y - other.BaseY) + 16) / 8);
+}
+
+if (DefeatedCount == 8)
+{
+    BlockedAnimatronic()
+    DefeatedCount = 0;
 }
 
 Frame += 1;

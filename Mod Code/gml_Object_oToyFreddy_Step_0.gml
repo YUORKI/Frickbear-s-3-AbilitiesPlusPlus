@@ -37,6 +37,7 @@ if (((AI <= 20 && BeatenAmount > 0) || (AI == 21 && BeatenAmount >= 8)) && Activ
     Active = false;
     reverb_sound(SOUND_Defeated, 0, -200);
     fuzz_up(UnknownEnum.Value_7);
+    BlockedAnimatronic()
     
     if (AI == 21)
         global.Timer = max(global.Timer, 358);

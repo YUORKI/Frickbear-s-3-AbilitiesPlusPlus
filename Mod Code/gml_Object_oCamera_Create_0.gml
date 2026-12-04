@@ -405,10 +405,9 @@ if (guard_ability(UnknownEnum.Value_30) && !FredbearMode)
     var PerRoundPicks = lerp(1, 3, global.Difficulty / 4);
     StarterPicks += global.GuardParameters.starting_quota_increase;
     PerRoundPicks += global.GuardParameters.nightly_quota_increase;
-    var AnimatronicsByNow = (StarterPicks + 1 + ceil((global.EndlessRound - 1) * PerRoundPicks)) - (array_length(global.EndlessInventory.WhackedChars) - global.EndlessInventory.MarkiplierPoints);
 
     if (global.Night == "Endless")
-        global.ProgressToMake = round(max(AnimatronicsByNow - array_length(global.AllTimeSalvages), 0) / global.NightSpeedup);
+        global.ProgressToMake = round((StarterPicks + 1 + ceil((global.EndlessRound - 1) * PerRoundPicks)));
     else
         global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
 }

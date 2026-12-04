@@ -2,6 +2,7 @@ if (!instance_exists(oToyChica))
     instance_destroy();
 
 var Side = 0;
+var DefeatedCount = 0;
 
 if (x < 1088)
     Side = -1;
@@ -12,9 +13,10 @@ if (x > 1600)
 if (place_meeting(x, y, o3DMouse) && mouse_check_button_pressed(mb_left) && Mode == "Wait")
 {
     audio_play_sound(SOUND_Clicked, 15, false);
-    block_tokens();
+    block_tokens(,1);
     Mode = "Fadeout";
     image_alpha = 2;
+    DefeatedCount += 1;
 }
 
 if (ceil(DeathTimer) == 0)
@@ -53,6 +55,12 @@ else
     
     if ((1344 - x) > 300 && wearing_mask())
         DeathTimer += (1/120);
+}
+
+if (DefeatedCount == 2)
+{
+    BlockedAnimatronic()
+    DefeatedCount = 0;
 }
 
 enum UnknownEnum

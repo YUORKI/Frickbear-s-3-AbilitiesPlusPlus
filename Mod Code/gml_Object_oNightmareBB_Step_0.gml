@@ -1,5 +1,6 @@
 var ID = UnknownEnum.Value_23;
 var AI = global.AILevels[ID];
+var DefeatedCount = 0;
 
 if (AI <= 0)
     exit;
@@ -60,7 +61,8 @@ if (global.Cam == Camera && global.CamUp && global.MonitorSystem == "Cameras")
         if (HitsLeft == 0)
         {
             HeightSpeed = 10;
-            block_tokens();
+            block_tokens(,1);
+            DefeatedCount += 1;
         }
     }
     
@@ -91,6 +93,12 @@ if (Frame > lerp(10, 3, AI / 20) && Active)
 Shakiness += ((0 - Shakiness) / 10);
 Frame += 0.016666666666666666;
 depth = 6;
+
+if (DefeatedCount == 2)
+{
+    BlockedAnimatronic()
+    DefeatedCount = 0;
+}
 
 enum UnknownEnum
 {

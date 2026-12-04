@@ -5,6 +5,10 @@ BidybabsLeft = 0;
 if (global.Timer > 348)
     instance_destroy();
 
+if (BidybabsLeft <= 0 && global.AILevels[ID] > 0 && Initialize == false)
+    BlockedAnimatronic()
+
+
 function jumpscare_at_6AM()
 {
     if (instance_exists(oJumpscare))

@@ -73,7 +73,7 @@ else
                         HurtFrames = 90;
                         audio_play_sound(SOUND_Explode, 10, false);
                         audio_play_sound(SOUND_Collect, 10, false);
-                        block_tokens();
+                        block_tokens(,1);
                     }
                 }
                 
@@ -138,6 +138,9 @@ else
         }
     }
 }
+
+if (FreddyProgress % 5 == 0)
+    BlockedAnimatronic()
 
 surface_reset_target();
 set_target_to_ui();
