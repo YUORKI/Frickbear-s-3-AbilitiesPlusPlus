@@ -5,6 +5,7 @@ var SurfY = (YOffset + 360) - 96;
 var PlayerCooldown = lerp(30, 45, AI / 20);
 var EnemyAttackRate = lerp(240, 120, AI / 20);
 var EncounterRate = 60 * lerp(24, 8, AI / 20);
+var DefeatedCount = 0;
 TicksTilFight = min(TicksTilFight, EncounterRate);
 EnemyAttackTimer = min(EnemyAttackTimer, EnemyAttackRate);
 
@@ -74,6 +75,12 @@ else
                         audio_play_sound(SOUND_Explode, 10, false);
                         audio_play_sound(SOUND_Collect, 10, false);
                         block_tokens(,1);
+                        DefeatedCount += 1;                        
+                        if (DefeatedCount >= 3) // change this
+                        {
+                            BlockedAnimatronic()
+                            DefeatedCount = 0;
+                        }
                     }
                 }
                 
@@ -138,9 +145,6 @@ else
         }
     }
 }
-
-if (FreddyProgress % 5 == 0)
-    BlockedAnimatronic()
 
 surface_reset_target();
 set_target_to_ui();

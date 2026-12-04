@@ -65,6 +65,11 @@ else if (Mode == "Return")
     Height = dcos(Timer * 4) * 512 * (Timer / 30);
     Aggro -= (Aggro / 10);
     DefeatedCount += 1;
+    if (DefeatedCount == 4)  // fix this
+    {
+        BlockedAnimatronic()
+        DefeatedCount = 0;
+    }
     
     if (Height <= -512)
     {
@@ -116,12 +121,6 @@ BounceFrame = min(BounceFrame + 15, 900);
 
 if (AI > 0)
     Timer += 1;
-
-if (DefeatedCount == 5)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
-}
 
 enum UnknownEnum
 {

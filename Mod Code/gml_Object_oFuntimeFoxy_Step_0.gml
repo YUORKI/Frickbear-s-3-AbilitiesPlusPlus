@@ -24,7 +24,7 @@ if (global.Timer >= Showtime)
         
         fuzz_up(UnknownEnum.Value_2);
         delay_showtime(AI);
-        BlockedAnimatronic()
+        BlockedAnimatronic();
     }
     else
     {

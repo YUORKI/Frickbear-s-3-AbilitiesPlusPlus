@@ -1,1 +1,0 @@
-Sprite = sTitleTex_StarLine;

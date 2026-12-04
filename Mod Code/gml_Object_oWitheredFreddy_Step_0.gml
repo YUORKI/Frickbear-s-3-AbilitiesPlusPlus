@@ -14,6 +14,11 @@ if (Frame >= 460)
             reverb_sound(SOUND_Blocked, Frame * Direction, -20);
             block_tokens(,1);
             DefeatedCount += 1;
+            if (DefeatedCount == 2)
+            {
+                BlockedAnimatronic()
+                DefeatedCount = 0; /// change this
+            }
         }
         
         Direction *= -1;
@@ -45,12 +50,6 @@ else if (AI > 0)
         simple_sound(SOUND_Step, Frame * Direction * 2, -200, false, 0.15);
         StepTimer += 60;
     }
-}
-
-if (DefeatedCount == 2)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
 }
 
 enum UnknownEnum

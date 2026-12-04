@@ -17,6 +17,12 @@ if (place_meeting(x, y, o3DMouse) && mouse_check_button_pressed(mb_left) && Mode
     Mode = "Fadeout";
     image_alpha = 2;
     DefeatedCount += 1;
+    
+    if (DefeatedCount == 2)
+    {
+        BlockedAnimatronic()
+        DefeatedCount = 0;
+    }
 }
 
 if (ceil(DeathTimer) == 0)
@@ -57,11 +63,7 @@ else
         DeathTimer += (1/120);
 }
 
-if (DefeatedCount == 2)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
-}
+
 
 enum UnknownEnum
 {

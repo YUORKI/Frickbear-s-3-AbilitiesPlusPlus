@@ -1,1 +1,0 @@
-IsPowerPellet = false;

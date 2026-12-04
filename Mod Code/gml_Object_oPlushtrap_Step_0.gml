@@ -70,6 +70,11 @@ else if (Mode == "Door" && ((global.Flashlight && abs(FlashX) > 400 && abs(Flash
             reverb_sound(SOUND_Caught, -256 * Side, 0, false, 1);
             Cooldown = lerp(16, 8, AI / 20);
             DefeatedCount += 1;
+            if (DefeatedCount >= 3) // change this
+            {
+                BlockedAnimatronic()
+                DefeatedCount = 0;
+            }
         }
         
         Move = true;
@@ -141,12 +146,6 @@ if (Move)
 }
 
 Cooldown = max(Cooldown - 0.016666666666666666, 0);
-
-if (DefeatedCount >= 3)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
-}
 
 enum UnknownEnum
 {

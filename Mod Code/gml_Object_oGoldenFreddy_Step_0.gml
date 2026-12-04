@@ -55,8 +55,15 @@ else if (Mode == "Active")
     }
     
     if (wearing_mask())
+    {
         Mode = "Fadeout";
         DefeatedCount += 1;
+        if (DefeatedCount == 4)
+        {
+            BlockedAnimatronic() // fix this
+            DefeatedCount = 0;
+        }
+    }
 }
 else if (Mode == "Fadeout")
 {
@@ -78,12 +85,6 @@ if (FredSuit != undefined)
 {
     with (FredSuit)
         sprite_index = other.SPRITE_Office;
-}
-
-if (DefeatedCount == 5)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
 }
 
 enum UnknownEnum

@@ -1,1 +1,0 @@
-global.Guard = 21;

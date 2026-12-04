@@ -83,6 +83,12 @@ switch (Mode)
         }
 
         DefeatedCount += 1;        
+
+        if (DefeatedCount == 2)  // fix this
+        {
+            BlockedAnimatronic()
+            DefeatedCount = 0;
+        }
         SpriteFrame = max(SpriteFrame - 0.26666666666666666, 0);
         break;
     
@@ -110,11 +116,7 @@ with (Body)
         y += (((y - other.BaseY) + 16) / 8);
 }
 
-if (DefeatedCount == 8)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
-}
+
 
 Frame += 1;
 

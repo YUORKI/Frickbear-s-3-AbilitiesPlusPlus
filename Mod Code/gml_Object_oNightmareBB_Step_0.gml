@@ -63,6 +63,11 @@ if (global.Cam == Camera && global.CamUp && global.MonitorSystem == "Cameras")
             HeightSpeed = 10;
             block_tokens(,1);
             DefeatedCount += 1;
+            if (DefeatedCount == 2) // fix this
+            {
+                BlockedAnimatronic()
+                DefeatedCount = 0;
+            }
         }
     }
     
@@ -93,12 +98,6 @@ if (Frame > lerp(10, 3, AI / 20) && Active)
 Shakiness += ((0 - Shakiness) / 10);
 Frame += 0.016666666666666666;
 depth = 6;
-
-if (DefeatedCount == 2)
-{
-    BlockedAnimatronic()
-    DefeatedCount = 0;
-}
 
 enum UnknownEnum
 {
