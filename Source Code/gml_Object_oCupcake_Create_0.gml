@@ -4,6 +4,7 @@ OriginalX = x;
 OriginalY = y;
 Mode = "Wait";
 BlinkFrames = 0;
+Def_Chica = 0;
 DrawDepth = 10;
 SOUND_Blink = sfxCupcakeBlink;
 SOUND_Clicked = sfxMarioKick;

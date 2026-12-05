@@ -1,6 +1,5 @@
 var ID = UnknownEnum.Value_4;
 var AI = global.AILevels[ID];
-var DefeatedCount = 0;
 
 if (global.CamUp && Mode == "WaitForCam")
     Mode = "Wait";
@@ -57,11 +56,11 @@ else if (Mode == "Active")
     if (wearing_mask())
     {
         Mode = "Fadeout";
-        DefeatedCount += 1;
-        if (DefeatedCount == 4)
+        Def_GFreddy += 1;
+        if (Def_GFreddy == 4)
         {
             BlockedAnimatronic() // fix this
-            DefeatedCount = 0;
+            Def_GFreddy = 0;
         }
     }
 }

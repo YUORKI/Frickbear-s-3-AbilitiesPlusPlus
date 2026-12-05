@@ -1,6 +1,5 @@
 var ID = UnknownEnum.Value_10;
 var AI = global.AILevels[ID];
-var DefeatedCount = 0;
 
 if (Frame >= 460)
 {
@@ -13,11 +12,11 @@ if (Frame >= 460)
             simple_sound(sfxBlock, Frame * Direction, -20, false);
             reverb_sound(SOUND_Blocked, Frame * Direction, -20);
             block_tokens(,1);
-            DefeatedCount += 1;
-            if (DefeatedCount == 2)
+            Def_WFreddy += 1;
+            if (Def_WFreddy == 2)
             {
                 BlockedAnimatronic()
-                DefeatedCount = 0; /// change this
+                Def_WFreddy = 0; /// change this
             }
         }
         

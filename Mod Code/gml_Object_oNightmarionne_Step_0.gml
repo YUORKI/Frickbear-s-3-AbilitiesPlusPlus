@@ -4,7 +4,6 @@ var BodyY = (dcos(SwingTimer * 4) * -512) / (1 + (SwingTimer / 5));
 var HeadY = (dcos((SwingTimer - 5) * 4) * -32) / (1 + ((SwingTimer - 5) / 5));
 var BounceOffset = (dsin(BounceFrame) * 20) / ((floor(BounceFrame / 90) * 2) + 1);
 HeadY += BounceOffset;
-var DefeatedCount = 0;
 
 if (BounceFrame == 90)
 {
@@ -64,11 +63,11 @@ else if (Mode == "Return")
     ReturnDegree += ((0 - ReturnDegree) / 10);
     Height = dcos(Timer * 4) * 512 * (Timer / 30);
     Aggro -= (Aggro / 10);
-    DefeatedCount += 1;
-    if (DefeatedCount == 4)  // fix this
+    Def_Nightmari += 1;
+    if (Def_Nightmari == 4)  // fix this
     {
         BlockedAnimatronic()
-        DefeatedCount = 0;
+        Def_Nightmari = 0;
     }
     
     if (Height <= -512)

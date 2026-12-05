@@ -1,6 +1,5 @@
 var ID = UnknownEnum.Value_5;
 var AI = global.AILevels[ID];
-var DefeatedCount = 0;
 
 if (AI == 0)
     Frame = 0;
@@ -82,12 +81,12 @@ switch (Mode)
             clear_window(ID);
         }
 
-        DefeatedCount += 1;        
+        Def_Endo += 1;        
 
-        if (DefeatedCount == 2)  // fix this
+        if (Def_Endo == 2)  // fix this
         {
             BlockedAnimatronic()
-            DefeatedCount = 0;
+            Def_Endo = 0;
         }
         SpriteFrame = max(SpriteFrame - 0.26666666666666666, 0);
         break;

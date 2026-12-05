@@ -3,6 +3,7 @@ BaseY = 736;
 Body = instance_create_layer(BaseX, BaseY, "Behind_Wall", oOfficeSprite);
 Frame = 0;
 SpriteFrame = 0;
+Def_Endo = 0;
 LeewayFrames = 0;
 
 with (Body)

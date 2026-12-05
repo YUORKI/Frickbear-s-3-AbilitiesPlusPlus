@@ -2,7 +2,6 @@ if (!instance_exists(oToyChica))
     instance_destroy();
 
 var Side = 0;
-var DefeatedCount = 0;
 
 if (x < 1088)
     Side = -1;
@@ -16,12 +15,12 @@ if (place_meeting(x, y, o3DMouse) && mouse_check_button_pressed(mb_left) && Mode
     block_tokens(,1);
     Mode = "Fadeout";
     image_alpha = 2;
-    DefeatedCount += 1;
+    Def_Chica += 1;
     
-    if (DefeatedCount == 2)
+    if (Def_Chica == 2)
     {
         BlockedAnimatronic()
-        DefeatedCount = 0;
+        Def_Chica = 0;
     }
 }
 

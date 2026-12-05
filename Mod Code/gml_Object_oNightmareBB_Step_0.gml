@@ -1,6 +1,5 @@
 var ID = UnknownEnum.Value_23;
 var AI = global.AILevels[ID];
-var DefeatedCount = 0;
 
 if (AI <= 0)
     exit;
@@ -62,11 +61,11 @@ if (global.Cam == Camera && global.CamUp && global.MonitorSystem == "Cameras")
         {
             HeightSpeed = 10;
             block_tokens(,1);
-            DefeatedCount += 1;
-            if (DefeatedCount == 2) // fix this
+            Def_NBB += 1;
+            if (Def_NBB == 2) // fix this
             {
                 BlockedAnimatronic()
-                DefeatedCount = 0;
+                Def_NBB = 0;
             }
         }
     }

@@ -1,6 +1,5 @@
 var AI = global.AILevels[ID];
 var FlashX = o3DMouse.x - 1344;
-var DefeatedCount = 0;
 
 if (Mode == "Wait" && global.CamUp && AI > 0)
 {
@@ -69,11 +68,11 @@ else if (Mode == "Door" && ((global.Flashlight && abs(FlashX) > 400 && abs(Flash
         {
             reverb_sound(SOUND_Caught, -256 * Side, 0, false, 1);
             Cooldown = lerp(16, 8, AI / 20);
-            DefeatedCount += 1;
-            if (DefeatedCount >= 3) // change this
+            Def_Plush += 1;
+            if (Def_Plush >= 3) // change this
             {
                 BlockedAnimatronic()
-                DefeatedCount = 0;
+                Def_Plush = 0;
             }
         }
         

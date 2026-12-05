@@ -4,6 +4,7 @@ Frame = 0;
 HitsLeft = 10;
 HeightSpeed = 0;
 Height = 0;
+Def_NBB = 0;
 Active = false;
 WaitForFlip = true;
 Camera = 0;
