@@ -400,7 +400,7 @@ if ((guard_ability(UnknownEnum.Value_19) || guard_ability(UnknownEnum.Value_8)) 
 }
 
 if (guard_ability(UnknownEnum.Value_30) && !FredbearMode)
-{ 
+{
     var StarterPicks = floor(lerp(3, 5, global.Difficulty / 4));
     var PerRoundPicks = lerp(1, 3, global.Difficulty / 4);
     StarterPicks += global.GuardParameters.starting_quota_increase;
@@ -408,6 +408,15 @@ if (guard_ability(UnknownEnum.Value_30) && !FredbearMode)
 
     if (global.Night == "Endless")
         global.ProgressToMake = round((StarterPicks + 1 + ceil((global.EndlessRound - 1) * PerRoundPicks)));
+    else if (global.Night == "Custom")
+    {
+        global.ProgressToMake = 0;
+        for (var i = 0; i < array_length(global.AILevels); i++)
+        {
+            if (global.AILevels[i] > 0)
+                global.ProgressToMake += 1;
+        }
+    }
     else
         global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
 }
