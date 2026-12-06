@@ -21,6 +21,7 @@ initialize();
 AttackTimer = 0;
 Active = false;
 GrabDelay = 0;
+Def_bonnet = 0;
 SPRITE_Head = skin_sprite(sBonnet_Head, ID, get_sprite_filenames(1, 3));
 SPRITE_Ear = skin_sprite(sBonnet_Ear, ID, get_sprite_filenames(4, 5));
 SPRITE_Body = skin_sprite(sBonnet_Body, ID, "sprite_06.png");

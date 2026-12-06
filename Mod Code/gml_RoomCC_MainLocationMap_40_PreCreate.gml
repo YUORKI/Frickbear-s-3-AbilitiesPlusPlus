@@ -1,1 +1,0 @@
-DoorType = 1;

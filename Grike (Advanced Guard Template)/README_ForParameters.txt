@@ -1,13 +1,19 @@
 ---------------------------------------- PARAMETERS ----------------------------------------
 
+"description": - For some reason it wasn't in the original .txt file
+	Adds an custom description for your guard, recomended to use this in pair with "show_parameters" to keep description box clean
+
 "lives_amount": - W.I.P Lives aren't getting changed yet
-	The amoun of lives you want your guard to have.
+	The amount of lives you want your guard to have.
 
 "animatronics":
 	Your starting roster of animatronics. Defaults to [ 16 ] (the Marionette). Every extra animatronic added will lower the round 1 quota by 1, so be sure to modify "starting_quota_increase" if you want to force the player to take on more animatronics.
 
 "unkillable_animatronics":
 	Makes these animatronics unable to be removed through any means (Browboy, Ultra Deathcoin, Ultra Hook, Deathcoin, Mini-Reaper, Ultra Bomb, Prize King).
+
+"unblockable_animatronics":
+	Makes these animatronics unable to be blocked through any means (Ultra Beartrap, Beartrap, Fredbear's Hearts).
 
 "upgrades":
 	The upgrades you start out with. These will remain in your inventory even if you switch to another guard. Be careful about giving the player multiple upgrades from the same upgrade tree (i.e. having both Overcharge and Overcharge+); It could lead to some unforeseen issues!
@@ -17,6 +23,9 @@
 
 "consumables":
 	The consumables you start out with. These will remain in your inventory even if you switch to another guard.
+
+"start_night_item": 
+	The items you receive at the start of each night. It's recommended that your inventory can at the very least hold 4 items at a time to be able to use item 10. 
 
 "perma_challenge":
 	Applies a permanent Eleanor challenge. This can stack with other Eleanor challenges gotten ingame.
@@ -77,6 +86,9 @@
 
 "minigame_power_gain":
 	The amount of power gained for each token earned from minigames. Default is 0 for most guards, except for Sally whose default is 0.25.
+
+"disabled_tools":
+	Disable certain tools in the office.
 
 "power_bonus_multiplier":
 	A multiplier applied to the end-of-night bonus for leftover power. 
@@ -214,6 +226,11 @@ ANIMATRONICS:
 84. Reagent
 85. IgnitedFreddy
 86. SpringBonnie
+87.DJ Music Man
+88.Ralph
+89.Foxy.EXE
+90.Endoplush
+
 
 GUARD ABILITIES:
 
@@ -247,7 +264,7 @@ GUARD ABILITIES:
 27. Your ability is randomized each round.
 28. You may freely pick between any bonus ability at the start of your run.
 29. The temperature meter is replaced by a panic meter. Your panic increases when dealing with animatronics, and can be decreased by using your mask.
-30. (WIP) The night will not end until you've fend off animatronics a certain amount of times (Base 4). The amount needed increases each round (Base 2).
+30. (WIP) The night will not end until you've fend off animatronics a certain amount of times. The amount needed increases each round. (The puppet can be "fended off" when the box starts running out.)
 
 
 UPGRADES:
@@ -382,6 +399,30 @@ MENDO'S SHOP:
  8. Mimic Ball
  9. AR Mask
 10. Rewind Clock
+
+STARTING ITEMS:
+
+ 0. Distortion Clock
+ 1. Deathcoin
+ 2. Snowcone
+ 3. Golden Cupcake
+ 4. Beartrap
+ 5. Laser Doors
+ 6. King's Prize
+ 7. Mimic Ball
+ 8. AR Mask
+ 9. Rewind Clock
+10. Fredbear's Hearts
+
+TOOLS:
+
+ 0. Fan
+ 1. Mask
+ 2. Left Door
+ 3. Right Door
+ 4. Doors
+ 5. Monitor
+ 6. Flashlight
 
 CHALLENGES:
 

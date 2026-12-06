@@ -1,1 +1,0 @@
-TexOffset = 0;

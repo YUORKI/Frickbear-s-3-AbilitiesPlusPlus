@@ -1,6 +1,7 @@
 Frame = -580;
 Direction = 1;
 KillTimer = 0;
+Def_WFreddy = 0;
 Delay = 0;
 StepTimer = 40;
 ArmFront = instance_create_layer(-300, -300, "Behind_Wall", oOfficeSprite);

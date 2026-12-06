@@ -25,7 +25,10 @@ if (Text == "Reset Music")
         {
             if (MusicTimer <= 10)
                 fuzz_up(UnknownEnum.Value_6);
-            
+
+            if (ShowWarning)
+                BlockedAnimatronic();
+
             MusicTimer = MusicMax;
         }
         

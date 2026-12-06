@@ -1,6 +1,7 @@
 ID = UnknownEnum.Value_26;
 Initialize = true;
 BidybabsLeft = 0;
+Def_baby = false;
 
 if (global.Timer > 348)
     instance_destroy();

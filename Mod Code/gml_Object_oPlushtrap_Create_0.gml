@@ -15,6 +15,7 @@ XSpeed = -4;
 Side = 1;
 Anger = 0;
 Door = 0;
+Def_Plush = 0;
 SPRITE_Head = skin_sprite(sPlushtrapHead, UnknownEnum.Value_21, ["sprite_01.png", "sprite_02.png"]);
 SPRITE_Ear = skin_sprite(sPlushtrapEar, UnknownEnum.Value_21, ["sprite_03.png", "sprite_04.png"]);
 SOUND_Scrape = skin_sound(sfxPlushtrapScrape, UnknownEnum.Value_21, "sq_scrape");

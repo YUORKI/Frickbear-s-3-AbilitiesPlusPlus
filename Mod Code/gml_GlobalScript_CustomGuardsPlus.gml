@@ -414,11 +414,14 @@ function set_guard_parameters(arg0 = global.Guard)
     var returnVal = {};
     var backup = 
     {
+        lives_amount: 3,
         animatronics: [UnknownEnum.Value_16],
         unkillable_animatronics: [],
+        unblockable_animatronics: [],
         upgrades: [],
         minigames: [UnknownEnum.Value_1, UnknownEnum.Value_2, UnknownEnum.Value_8],
         consumables: [],
+        start_night_item: [],
         perma_challenge: -1,
         extra_money: 0,
         boosted_animatronics: [],
@@ -426,25 +429,35 @@ function set_guard_parameters(arg0 = global.Guard)
         disabled_shops: [],
         natural_regimen: -1,
         upgrades_purchasable: true,
+        blacklist_upgrades: [],
         cartridges_purchasable: true,
+        blacklist_cartridges: [],
         consumables_purchasable: true,
+        blacklist_consumables: [],
+        blacklist_endo: [],
         starting_power: 100,
         starting_tokens: 0,
+        starting_hour: 3,
+        inventory_size: 5,
         minigame_token_multiplier: 1,
         blocked_token_multiplier: 1,
         minigame_power_gain: (arg0 == UnknownEnum.Value_178) ? 0.25 : 0,
+        disabled_tools: [],
         power_bonus_multiplier: 1,
         token_bonus_multiplier: 1,
         salvage_bonus_multiplier: 1,
         shop_discount: 1,
         power_rate: 1,
         temperature_rate: 1,
+        time_rate: 1,
         aggro_multiplier: 1,
+        ai_limit: 20,
         starting_quota_increase: 0,
         nightly_quota_increase: 0,
-        point_goal_base: (arg0 == UnknownEnum.Value_8) ? 35 : 50,
-        point_goal_nightly: (arg0 == UnknownEnum.Value_8) ? 5 : 0,
+        point_goal_base: set_point_goal_base(arg0),
+        point_goal_nightly: set_point_goal_nightly(arg0),
         randomize_minigames: (arg0 == UnknownEnum.Value_19) ? true : false,
+        show_parameters: true,
         description: get_guard_true_description(arg0)
     };
     returnVal = json_parse(json_stringify(backup));
@@ -467,158 +480,264 @@ function set_guard_parameters(arg0 = global.Guard)
     }
     
     global.GuardParameters = returnVal;
-    
-    if (!array_compare(returnVal.animatronics, backup.animatronics))
+
+    if (returnVal.show_parameters)
     {
-        var list = struct.animatronics;
-        names = [];
+
+        if (returnVal.lives_amount != backup.lives_amount)
+            add_description_line(string("You have {0} Lives.", returnVal.lives_amount));
         
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, global.Descriptions[list[i]][0]);
+        if (!array_compare(returnVal.animatronics, backup.animatronics))
+        {
+            var list = struct.animatronics;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[list[i]][0]);
+            
+            add_description_line(string("Start with {0}.", (array_length(names) > 0) ? and_string(names) : "no animatronics"));
+        }
         
-        add_description_line(string("Start with {0}.", (array_length(names) > 0) ? and_string(names) : "no animatronics"));
+        if (array_length(returnVal.unkillable_animatronics) > 0)
+        {
+            var list = struct.unkillable_animatronics;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[list[i]][0]);
+            
+            add_description_line(string("{0} cannot be removed by any means.", and_string(names)));
+        }
+
+        if (array_length(returnVal.unblockable_animatronics) > 0)
+        {
+            var list = struct.unblockable_animatronics;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[list[i]][0]);
+            
+            add_description_line(string("{0} cannot be blocked by any means.", and_string(names)));
+        }
+        
+        if (array_length(returnVal.upgrades) > 0)
+        {
+            var list = struct.upgrades;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_upgrades(list[i]).Name);
+            
+            add_description_line(string("Start with {0}.", and_string(names)));
+        }
+        
+        if (!array_compare(returnVal.minigames, backup.minigames))
+        {
+            var list = struct.minigames;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_minigame_data(list[i]).Name);
+            
+            add_description_line(string("Start with {0}.", (array_length(names) > 0) ? and_string(names) : "no minigames"));
+        }
+        
+        if (!array_compare(returnVal.consumables, backup.consumables))
+        {
+            var list = struct.consumables;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_consumables(list[i]).Name);
+            
+            add_description_line(string("Start with an {0}.", and_string(names)));
+        }
+
+        if (!array_compare(returnVal.start_night_item, backup.start_night_item))
+        {
+            var list = struct.start_night_item;
+            names = [];
+            items_on_endo_desc = ["Distortion Clock", "Deathcoin", "Snowcone", "Golden Cupcake", "Beartrap", "Laser Doors", "King's Prize", "AR Mask", "Rewind Clock", "Fredbear's Hearts"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, items_on_endo_desc[list[i]]);
+            
+            add_description_line(string("You start each night with the following items: {0}.", and_string(names)));
+        }
+        
+        if (returnVal.perma_challenge != backup.perma_challenge)
+            add_description_line(get_eleanor_challenges(returnVal.perma_challenge, 10).Desc);
+        
+        if (returnVal.extra_money != backup.extra_money)
+            add_description_line("Start with an extra $" + string_format(returnVal.extra_money, 1, 2) + ".");
+        
+        if (array_length(returnVal.boosted_animatronics) > 0)
+            add_description_line("Certain animatronics appear more frequently.");
+        
+        if (array_length(returnVal.boosted_shops) > 0)
+        {
+            var list = struct.boosted_shops;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[shop_to_shopkeeper(list[i])][0]);
+            
+            add_description_line(string("{0}'s shop{1} will always appear whenever possible.", and_string(names), (array_length(list) > 1) ? "s" : ""));
+        }
+        
+        if (array_length(returnVal.disabled_shops) > 0)
+        {
+            var list = struct.disabled_shops;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[shop_to_shopkeeper(list[i])][0]);
+            
+            add_description_line(string("{0}'s shop{1} will be unavailable.", and_string(names), (array_length(list) > 1) ? "s" : ""));
+        }
+        
+        if (returnVal.natural_regimen > -1)
+            add_description_line(get_regimen(returnVal.natural_regimen).Desc);
+        
+        if (!returnVal.upgrades_purchasable)
+            add_description_line("You cannot obtain any additional upgrades.");
+        
+        if (!array_compare(returnVal.blacklist_upgrades, backup.blacklist_upgrades))
+        {
+            var list = struct.blacklist_upgrades;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_upgrades(list[i]).Name);
+            
+            add_description_line(string("You can't buy from Rockstar Freddy's shop: {0}.", and_string(names)));
+        }
+        
+        if (!returnVal.cartridges_purchasable)
+            add_description_line("You cannot obtain any additional minigame cartridges.");
+
+        if (!array_compare(returnVal.blacklist_cartridges, backup.blacklist_cartridges))
+        {
+            var list = struct.blacklist_cartridges;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_minigame_data(list[i]).Name);
+            
+            add_description_line(string("You can't buy from Rockstar Bonnie's shop: {0}.", and_string(names)));
+        }
+        
+        if (!returnVal.consumables_purchasable)
+            add_description_line("You cannot obtain any additional consumables.");
+
+        if (!array_compare(returnVal.blacklist_consumables, backup.blacklist_consumables))
+        {
+            var list = struct.blacklist_consumables;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, get_consumables(list[i]).Name);
+            
+            add_description_line(string("You can't buy from Rockstar Chica's shop: {0}.", and_string(names)));
+        }
+
+        if (!array_compare(returnVal.blacklist_endo, backup.blacklist_endo))
+        {
+            var list = struct.blacklist_endo;
+            names = [];
+            items_on_endo_desc = ["Battery Pack", "Distortion Clock", "Deathcoin", "Snowcone", "Golden Cupcake", "Beartrap", "Laser Doors", "King's Prize", "Mimic Ball", "AR Mask", "Rewind Clock"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, items_on_endo_desc[list[i]]);
+            
+            add_description_line(string("You can't buy from Mendo's shop: {0}.", and_string(names)));
+        }
+        
+        if (returnVal.starting_power != backup.starting_power)
+            add_description_line(string("You start each night with {0}% power.", returnVal.starting_power));
+        
+        if (returnVal.starting_tokens != backup.starting_tokens)
+            add_description_line(string("You start each night with {0} tokens.", returnVal.starting_tokens));
+        
+        if (returnVal.inventory_size != backup.inventory_size)
+            add_description_line(string("Your inventory can hold {0} items at once.", returnVal.inventory_size));
+        
+        if (returnVal.minigame_token_multiplier != backup.minigame_token_multiplier)
+            add_description_line(string("Token earnings from minigames are multiplied by {0}x.", returnVal.minigame_token_multiplier));
+        
+        if (returnVal.blocked_token_multiplier != backup.blocked_token_multiplier)
+            add_description_line(string("Token earnings from blocked animatronics are multiplied by {0}x.", returnVal.blocked_token_multiplier));
+        
+        if (returnVal.minigame_power_gain != backup.minigame_power_gain)
+            add_description_line(string("You restore {0}% power for every token earned from playing minigames.", returnVal.minigame_power_gain));
+
+        if (!array_compare(returnVal.disabled_tools, backup.disabled_tools))
+        {
+            var list = struct.disabled_tools;
+            names = [];
+            tools = ["Fan", "Mask", "Left Door", "Right Door", "Doors", "Monitor", "Flashlight"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, tools[list[i]]);
+
+            add_description_line(string("Disabled tools: {0}", and_string(names)));
+        }
+        
+        if (returnVal.starting_hour != backup.starting_hour)
+        {
+            if (returnVal.starting_hour <= 1)
+                add_description_line("You start each round at 12 AM.");
+            else if (returnVal.starting_hour == 2)
+                add_description_line("You start each round at 3 AM.");
+            else if (returnVal.starting_hour >= 4)
+                add_description_line("You start each round at 4:30 AM.");
+        }
+        
+        if (returnVal.salvage_bonus_multiplier != backup.salvage_bonus_multiplier)
+            add_description_line(string("Animatronics' salvage values are multiplied by {0}x.", returnVal.salvage_bonus_multiplier));
+        
+        if (returnVal.token_bonus_multiplier != backup.token_bonus_multiplier)
+            add_description_line(string("Token bonuses are multiplied by {0}x.", returnVal.token_bonus_multiplier));
+        
+        if (returnVal.power_bonus_multiplier != backup.power_bonus_multiplier)
+            add_description_line(string("Power bonuses are multiplied by {0}x.", returnVal.power_bonus_multiplier));
+        
+        if (returnVal.shop_discount != backup.shop_discount)
+            add_description_line(string("Shop prices are multiplied by {0}x.", returnVal.shop_discount));
+        
+        if (returnVal.power_rate != backup.power_rate)
+            add_description_line(string("Your power drains {0}x as fast.", returnVal.power_rate));
+        
+        if (returnVal.temperature_rate != backup.temperature_rate)
+            add_description_line(string("Your temperature rises {0}x as fast.", returnVal.temperature_rate));
+
+        if (returnVal.time_rate != backup.time_rate)
+            add_description_line(string("Time progresses at {0}x speed.", returnVal.time_rate));
+        
+        if (returnVal.aggro_multiplier != backup.aggro_multiplier)
+            add_description_line(string("Animatronics will be {0}x as aggressive.", returnVal.aggro_multiplier));
+
+        if (returnVal.ai_limit != backup.ai_limit)
+            add_description_line(string("Animatronics have a AI limit of {0}.", clamp(returnVal.ai_limit, 1, 35)));
+        
+        if (returnVal.starting_quota_increase != 0)
+            add_description_line(string("Your initial animatronic quota is increased by {0}.", returnVal.starting_quota_increase));
+        
+        if (returnVal.nightly_quota_increase != 0)
+            add_description_line(string("Your nightly animatronic quota is increased by {0}.", returnVal.nightly_quota_increase));
+        
+        if (returnVal.randomize_minigames != backup.randomize_minigames)
+            add_description_line("Your minigames are randomized.");
+        
+        if (!global.GuardParameters.upgrades_purchasable)
+            array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_0);
+        
+        if (!global.GuardParameters.cartridges_purchasable)
+            array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_1, UnknownEnum.Value_7);
+        
+        if (!global.GuardParameters.consumables_purchasable)
+            array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_2);
     }
-    
-    if (array_length(returnVal.unkillable_animatronics) > 0)
-    {
-        var list = struct.unkillable_animatronics;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, global.Descriptions[list[i]][0]);
-        
-        add_description_line(string("{0} cannot be removed by any means.", and_string(names)));
-    }
-    
-    if (array_length(returnVal.upgrades) > 0)
-    {
-        var list = struct.upgrades;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, get_upgrades(list[i]).Name);
-        
-        add_description_line(string("Start with {0}.", and_string(names)));
-    }
-    
-    if (!array_compare(returnVal.minigames, backup.minigames))
-    {
-        var list = struct.minigames;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, get_minigame_data(list[i]).Name);
-        
-        add_description_line(string("Start with {0}.", (array_length(names) > 0) ? and_string(names) : "no minigames"));
-    }
-    
-    if (!array_compare(returnVal.consumables, backup.consumables))
-    {
-        var list = struct.consumables;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, get_consumables(list[i]).Name);
-        
-        add_description_line(string("Start with an {0}.", and_string(names)));
-    }
-    
-    if (returnVal.perma_challenge != backup.perma_challenge)
-        add_description_line(get_eleanor_challenges(returnVal.perma_challenge, 10).Desc);
-    
-    if (returnVal.extra_money != backup.extra_money)
-        add_description_line("Start with an extra $" + string_format(returnVal.extra_money, 1, 2) + ".");
-    
-    if (array_length(returnVal.boosted_animatronics) > 0)
-        add_description_line("Certain animatronics appear more frequently.");
-    
-    if (array_length(returnVal.boosted_shops) > 0)
-    {
-        var list = struct.boosted_shops;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, global.Descriptions[shop_to_shopkeeper(list[i])][0]);
-        
-        add_description_line(string("{0}'s shop{1} will always appear whenever possible.", and_string(names), (array_length(list) > 1) ? "s" : ""));
-    }
-    
-    if (array_length(returnVal.disabled_shops) > 0)
-    {
-        var list = struct.disabled_shops;
-        names = [];
-        
-        for (var i = 0; i < array_length(list); i++)
-            array_push(names, global.Descriptions[shop_to_shopkeeper(list[i])][0]);
-        
-        add_description_line(string("{0}'s shop{1} will be unavailable.", and_string(names), (array_length(list) > 1) ? "s" : ""));
-    }
-    
-    if (returnVal.natural_regimen > -1)
-        add_description_line(get_regimen(returnVal.natural_regimen).Desc);
-    
-    if (!returnVal.upgrades_purchasable)
-        add_description_line("You cannot obtain any additional upgrades.");
-    
-    if (!returnVal.cartridges_purchasable)
-        add_description_line("You cannot obtain any additional minigame cartridges.");
-    
-    if (!returnVal.consumables_purchasable)
-        add_description_line("You cannot obtain any additional consumables.");
-    
-    if (returnVal.starting_power != backup.starting_power)
-        add_description_line(string("You start each night with {0}% power.", returnVal.starting_power));
-    
-    if (returnVal.starting_tokens != backup.starting_tokens)
-        add_description_line(string("You start each night with {0} tokens.", returnVal.starting_tokens));
-    
-    if (returnVal.minigame_token_multiplier != backup.minigame_token_multiplier)
-        add_description_line(string("Token earnings from minigames are multiplied by {0}x.", returnVal.minigame_token_multiplier));
-    
-    if (returnVal.blocked_token_multiplier != backup.blocked_token_multiplier)
-        add_description_line(string("Token earnings from blocked animatronics are multiplied by {0}x.", returnVal.blocked_token_multiplier));
-    
-    if (returnVal.minigame_power_gain != backup.minigame_power_gain)
-        add_description_line(string("You restore {0}% power for every token earned from playing minigames.", returnVal.minigame_power_gain));
-    
-    if (returnVal.salvage_bonus_multiplier != backup.salvage_bonus_multiplier)
-        add_description_line(string("Animatronics' salvage values are multiplied by {0}x.", returnVal.salvage_bonus_multiplier));
-    
-    if (returnVal.token_bonus_multiplier != backup.token_bonus_multiplier)
-        add_description_line(string("Token bonuses are multiplied by {0}x.", returnVal.token_bonus_multiplier));
-    
-    if (returnVal.power_bonus_multiplier != backup.power_bonus_multiplier)
-        add_description_line(string("Power bonuses are multiplied by {0}x.", returnVal.power_bonus_multiplier));
-    
-    if (returnVal.shop_discount != backup.shop_discount)
-        add_description_line(string("Shop prices are multiplied by {0}x.", returnVal.shop_discount));
-    
-    if (returnVal.power_rate != backup.power_rate)
-        add_description_line(string("Your power drains {0}x as fast.", returnVal.power_rate));
-    
-    if (returnVal.temperature_rate != backup.temperature_rate)
-        add_description_line(string("Your temperature rises {0}x as fast.", returnVal.temperature_rate));
-    
-    if (returnVal.aggro_multiplier != backup.aggro_multiplier)
-        add_description_line(string("Animatronics will be {0}x as aggressive.", returnVal.aggro_multiplier));
-    
-    if (returnVal.starting_quota_increase != 0)
-        add_description_line(string("Your initial animatronic quota is increased by {0}.", returnVal.starting_quota_increase));
-    
-    if (returnVal.nightly_quota_increase != 0)
-        add_description_line(string("Your nightly animatronic quota is increased by {0}.", returnVal.nightly_quota_increase));
-    
-    if (returnVal.randomize_minigames != backup.randomize_minigames)
-        add_description_line("Your minigames are randomized.");
-    
-    if (!global.GuardParameters.upgrades_purchasable)
-        array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_0);
-    
-    if (!global.GuardParameters.cartridges_purchasable)
-        array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_1, UnknownEnum.Value_7);
-    
-    if (!global.GuardParameters.consumables_purchasable)
-        array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_2);
 }
 
 function set_guard_parameter_description(arg0)
@@ -670,6 +789,7 @@ enum UnknownEnum
     Value_8,
     Value_16 = 16,
     Value_19 = 19,
+    Value_30 = 30,
     Value_41 = 41,
     Value_178 = 178
 }

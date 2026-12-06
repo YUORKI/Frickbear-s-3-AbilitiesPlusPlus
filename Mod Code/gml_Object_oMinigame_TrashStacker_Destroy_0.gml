@@ -1,3 +1,0 @@
-Bag = [];
-Pieces = [];
-Grid = [];

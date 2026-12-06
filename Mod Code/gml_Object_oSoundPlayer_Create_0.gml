@@ -1,1 +1,0 @@
-EchoWait = 0;

@@ -36,12 +36,15 @@
 	"ability": 1,
 	"fld_parameters":
 	{
+		//"description":               "Remove the // for this parameter to work",
 		"lives_amount": 	     3,
 		"animatronics":              [ 16 ],
 		"unkillable_animatronics":   [ ],
+		"unblockable_animatronics":  [ ],
 		"upgrades":                  [ ],
 		"minigames":                 [ 1 , 2 , 8 ],
 		"consumables":               [ ],
+		"start_night_item": 	     [ ],
 		"perma_challenge":           -1,
 		"extra_money":               0,
 		
@@ -65,6 +68,7 @@
 		"minigame_token_multiplier": 1,
 		"blocked_token_multiplier":  1,
 		"minigame_power_gain":       0,
+		"disabled_tools":	     [ ],
 
 		"power_bonus_multiplier":    1,
 		"token_bonus_multiplier":    1,

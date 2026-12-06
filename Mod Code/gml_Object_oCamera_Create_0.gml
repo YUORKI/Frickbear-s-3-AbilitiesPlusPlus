@@ -387,17 +387,85 @@ function spawn_starter_items()
     {
         global.Tokens += speedup_tokens(5);
     }
+
+
+    if (array_contains(global.GuardParameters.start_night_item, 0))
+        instance_create_depth(0, 0, 0, oShopItem_DistortionClock);
+
+    if (array_contains(global.GuardParameters.start_night_item, 1))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_DeathCoin))
+            Value = speedup_tokens(30);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 2))
+        instance_create_depth(0, 0, 0, oShopItem_Snowcone);
+
+    if (array_contains(global.GuardParameters.start_night_item, 3))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_GoldenCupcake))
+            Value = speedup_tokens(15);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 4))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_Beartrap))
+            Value = speedup_tokens(25);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 5))
+        instance_create_depth(0, 0, 0, oShopItem_LaserDoors);
+
+    if (array_contains(global.GuardParameters.start_night_item, 6))
+        instance_create_depth(0, 0, 0, oShopItem_KingsPrize);
+
+    if (array_contains(global.GuardParameters.start_night_item, 7))
+        instance_create_depth(0, 0, 0, oShopItem_ARMask);
+
+    if (array_contains(global.GuardParameters.start_night_item, 8))
+        instance_create_depth(0, 0, 0, oShopItem_RewindClock);
+    
+    if (array_contains(global.GuardParameters.start_night_item, 9))
+    {
+        for (var i = 0; i < 4; i++)
+        {
+            instance_create_depth(0, 0, 0, oShopItem_FredbearHeart);
+        }
+    }
     
     alarm[0] = 30;
 }
 
-if ((guard_ability(UnknownEnum.Value_8) || guard_ability(UnknownEnum.Value_19)) && !FredbearMode)
-{
+if ((guard_ability(UnknownEnum.Value_19) || guard_ability(UnknownEnum.Value_8)) && !instance_exists(oFredbear))
+{ 
     if (global.Night == "Endless")
         global.ProgressToMake = round(((global.GuardParameters.point_goal_base + (global.GuardParameters.point_goal_nightly * (global.EndlessRound - 1))) * 3) / global.NightSpeedup);
     else
         global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
 }
+
+if (guard_ability(UnknownEnum.Value_30) && !FredbearMode)
+{
+    var StarterPicks = floor(lerp(3, 5, global.Difficulty / 4));
+    var PerRoundPicks = lerp(1, 3, global.Difficulty / 4);
+    StarterPicks += global.GuardParameters.starting_quota_increase;
+    PerRoundPicks += global.GuardParameters.nightly_quota_increase;
+
+    if (global.Night == "Endless")
+        global.ProgressToMake = round((StarterPicks + 1 + ceil((global.EndlessRound - 1) * PerRoundPicks)));
+    else if (global.Night == "Custom")
+    {
+        global.ProgressToMake = 0;
+        for (var i = 0; i < array_length(global.AILevels); i++)
+        {
+            if (global.AILevels[i] > 0)
+                global.ProgressToMake += 1;
+        }
+    }
+    else
+        global.ProgressToMake = (global.GuardParameters.point_goal_base * 6) / global.NightSpeedup;
+}
+
 
 if (has_upgrade(UnknownEnum.Value_1))
     global.Power += 25;
@@ -631,6 +699,7 @@ BossTimer = global.SavedBossTime;
 audio_sound_gain(sfxClockTicking, 1, 0);
 Scared = (global.Night == "Endless" && lives_left() == 1) && (!global.NuzlockeMode || global.DeathsThisRound > 0);
 MinigameCompletionPoints = 0;
+BlockedAnimatronicsAmount = 0;
 global.TurnedAround = false;
 
 if (SongID != mus_BossSalvage)
@@ -708,6 +777,7 @@ enum UnknownEnum
     Value_24,
     Value_25,
     Value_26,
+    Value_30 = 30,
     Value_32 = 32,
     Value_33,
     Value_36 = 36,

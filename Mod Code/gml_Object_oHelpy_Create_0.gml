@@ -1,5 +1,6 @@
 ID = UnknownEnum.Value_30;
 Timer = 0;
+Def_Helpy = 0;
 CurrentClip = voc_Helpy_ClickHere;
 CurrentCloseClip = voc_Helpy_Doh;
 SoundPlaying = sfxNOTHING;

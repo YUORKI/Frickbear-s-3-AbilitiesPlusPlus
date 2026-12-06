@@ -54,7 +54,15 @@ else if (Mode == "Active")
     }
     
     if (wearing_mask())
+    {
         Mode = "Fadeout";
+        Def_GFreddy += 1;
+        if (Def_GFreddy == 4)
+        {
+            BlockedAnimatronic()
+            Def_GFreddy = 0;
+        }
+    }
 }
 else if (Mode == "Fadeout")
 {

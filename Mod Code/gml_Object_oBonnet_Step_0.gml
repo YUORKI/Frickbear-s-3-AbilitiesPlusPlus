@@ -53,6 +53,12 @@ else if (Grabbed && !Thrown)
             Thrown = true;
             audio_play_sound(SOUND_Thrown, 8, false);
             audio_play_sound(choose_from_array(SOUND_Yell), 10, false);
+            Def_bonnet++;
+            if (Def_bonnet == 2)
+            {
+                BlockedAnimatronic()
+                Def_bonnet = 0;
+            }
         }
         else
         {

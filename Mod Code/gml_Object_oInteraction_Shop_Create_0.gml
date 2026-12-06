@@ -134,6 +134,12 @@ function generate_inventory(arg0)
             {
                 var Include = true;
                 var Upgrade = UpgradeList[i];
+
+                for (var ban = 0; ban < array_length(global.GuardParameters.blacklist_consumables); ban++)
+                {
+                    if (array_contains(global.GuardParameters.blacklist_consumables, i))
+                        Include = false;
+                }
                 
                 if (i == UnknownEnum.Value_9)
                     Include = false;

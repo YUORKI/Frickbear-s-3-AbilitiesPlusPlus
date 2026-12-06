@@ -9,6 +9,7 @@ Aggro = 0;
 Height = -600;
 Angle = 0;
 LookedAt = 0;
+Def_Nightmari = 0;
 Side = random_sign();
 RandomValue = random_range(0.8, 1.2);
 Head = undefined;

@@ -73,7 +73,13 @@ else
                         HurtFrames = 90;
                         audio_play_sound(SOUND_Explode, 10, false);
                         audio_play_sound(SOUND_Collect, 10, false);
-                        block_tokens();
+                        block_tokens(,1);
+                        Def_Secur += 1;                        
+                        if (Def_Secur >= 3) // change this
+                        {
+                            BlockedAnimatronic()
+                            Def_Secur = 0;
+                        }
                     }
                 }
                 

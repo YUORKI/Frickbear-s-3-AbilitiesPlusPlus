@@ -79,8 +79,15 @@ switch (Mode)
             Mode = "Down";
             RandomValue = random_range(0.75, 1.25);
             clear_window(ID);
-        }
-        
+
+            Def_Endo += 1;                
+            if (Def_Endo == 2)
+            {
+                BlockedAnimatronic()
+                Def_Endo = 0;
+            }
+        }        
+
         SpriteFrame = max(SpriteFrame - 0.26666666666666666, 0);
         break;
     
@@ -107,6 +114,8 @@ with (Body)
     else if (y < other.TargetY)
         y += (((y - other.BaseY) + 16) / 8);
 }
+
+
 
 Frame += 1;
 

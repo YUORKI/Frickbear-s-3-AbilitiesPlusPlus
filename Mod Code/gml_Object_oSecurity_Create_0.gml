@@ -16,6 +16,7 @@ BattleFrame = 0;
 ActionCooldown = 0;
 FreddyHP = 1;
 EnemyHP = 1;
+Def_Secur = 0;
 TicksTilFight = 9999;
 EnemyAttackTimer = 9999;
 BattleMode = false;

@@ -1,1 +1,0 @@
-Sprite = sMazeDecor_Piping;

@@ -78,6 +78,12 @@ else if (Mode == "Return")
         instance_destroy(HandL);
         instance_destroy(HandR);
         Head = undefined;
+        Def_Nightmari += 1;
+        if (Def_Nightmari == 2)
+        {
+            BlockedAnimatronic()
+            Def_Nightmari = 0;
+        }
     }
 }
 

@@ -19,3 +19,9 @@ if ((Timer / 60) > TimeToPopup)
     audio_play_sound(SOUND_Popup, 10, false);
     Timer = 0;
 }
+
+if (Def_Helpy == 8)
+{
+    BlockedAnimatronic();
+    Def_Helpy = 0;
+}

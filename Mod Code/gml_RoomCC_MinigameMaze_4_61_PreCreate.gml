@@ -1,4 +1,0 @@
-Sprite = sMazeDecor_BedroomToys;
-Height = 0;
-ImageIndex = 0;
-FacePlayer = true;
