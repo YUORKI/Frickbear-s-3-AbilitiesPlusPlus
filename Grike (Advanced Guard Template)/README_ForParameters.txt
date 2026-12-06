@@ -21,6 +21,9 @@
 "consumables":
 	The consumables you start out with. These will remain in your inventory even if you switch to another guard.
 
+"start_night_item": 
+	The items you receive at the start of each night. It's recommended that your inventory can at the very least hold 4 items at a time to be able to use item 10. 
+
 "perma_challenge":
 	Applies a permanent Eleanor challenge. This can stack with other Eleanor challenges gotten ingame.
 
@@ -390,6 +393,20 @@ MENDO'S SHOP:
  8. Mimic Ball
  9. AR Mask
 10. Rewind Clock
+
+STARTING ITEMS:
+
+ 0. Distortion Clock
+ 1. Deathcoin
+ 2. Snowcone
+ 3. Golden Cupcake
+ 4. Beartrap
+ 5. Laser Doors
+ 6. King's Prize
+ 7. Mimic Ball
+ 8. AR Mask
+ 9. Rewind Clock
+10. Fredbear's Hearts
 
 CHALLENGES:
 

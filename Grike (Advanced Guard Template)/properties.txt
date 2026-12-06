@@ -43,6 +43,7 @@
 		"upgrades":                  [ ],
 		"minigames":                 [ 1 , 2 , 8 ],
 		"consumables":               [ ],
+		"start_night_item": 	     [ ],
 		"perma_challenge":           -1,
 		"extra_money":               0,
 		

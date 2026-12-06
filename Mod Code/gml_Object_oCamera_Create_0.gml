@@ -387,6 +387,51 @@ function spawn_starter_items()
     {
         global.Tokens += speedup_tokens(5);
     }
+
+
+    if (array_contains(global.GuardParameters.start_night_item, 0))
+        instance_create_depth(0, 0, 0, oShopItem_DistortionClock);
+
+    if (array_contains(global.GuardParameters.start_night_item, 1))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_DeathCoin))
+            Value = speedup_tokens(30);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 2))
+        instance_create_depth(0, 0, 0, oShopItem_Snowcone);
+
+    if (array_contains(global.GuardParameters.start_night_item, 3))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_GoldenCupcake))
+            Value = speedup_tokens(15);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 4))
+    {
+        with (instance_create_depth(0, 0, 0, oShopItem_Beartrap))
+            Value = speedup_tokens(25);
+    }
+
+    if (array_contains(global.GuardParameters.start_night_item, 5))
+        instance_create_depth(0, 0, 0, oShopItem_LaserDoors);
+
+    if (array_contains(global.GuardParameters.start_night_item, 6))
+        instance_create_depth(0, 0, 0, oShopItem_KingsPrize);
+
+    if (array_contains(global.GuardParameters.start_night_item, 7))
+        instance_create_depth(0, 0, 0, oShopItem_ARMask);
+
+    if (array_contains(global.GuardParameters.start_night_item, 8))
+        instance_create_depth(0, 0, 0, oShopItem_RewindClock);
+    
+    if (array_contains(global.GuardParameters.start_night_item, 9))
+    {
+        for (var i = 0; i < 4; i++)
+        {
+            instance_create_depth(0, 0, 0, oShopItem_FredbearHeart);
+        }
+    }
     
     alarm[0] = 30;
 }

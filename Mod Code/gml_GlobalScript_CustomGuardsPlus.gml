@@ -420,6 +420,7 @@ function set_guard_parameters(arg0 = global.Guard)
         upgrades: [],
         minigames: [UnknownEnum.Value_1, UnknownEnum.Value_2, UnknownEnum.Value_8],
         consumables: [],
+        start_night_item: [],
         perma_challenge: -1,
         extra_money: 0,
         boosted_animatronics: [],
@@ -537,6 +538,18 @@ function set_guard_parameters(arg0 = global.Guard)
                 array_push(names, get_consumables(list[i]).Name);
             
             add_description_line(string("Start with an {0}.", and_string(names)));
+        }
+
+        if (!array_compare(returnVal.start_night_item, backup.start_night_item))
+        {
+            var list = struct.start_night_item;
+            names = [];
+            items_on_endo_desc = ["Distortion Clock", "Deathcoin", "Snowcone", "Golden Cupcake", "Beartrap", "Laser Doors", "King's Prize", "AR Mask", "Rewind Clock", "Fredbear's Hearts"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, items_on_endo_desc[list[i]]);
+            
+            add_description_line(string("You start each night with the following items: {0}.", and_string(names)));
         }
         
         if (returnVal.perma_challenge != backup.perma_challenge)
