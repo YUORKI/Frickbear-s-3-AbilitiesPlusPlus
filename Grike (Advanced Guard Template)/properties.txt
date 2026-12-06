@@ -40,6 +40,7 @@
 		"lives_amount": 	     3,
 		"animatronics":              [ 16 ],
 		"unkillable_animatronics":   [ ],
+		"unblockable_animatronics":  [ ],
 		"upgrades":                  [ ],
 		"minigames":                 [ 1 , 2 , 8 ],
 		"consumables":               [ ],

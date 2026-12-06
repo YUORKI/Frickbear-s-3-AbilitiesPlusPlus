@@ -254,7 +254,7 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
 {
     var JumpscareImmune = immune_to_jumpscares();
     
-    if (!eleanor_challenge_active(UnknownEnum.Value_5) && (instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune) && (arg0 != -1 && arg0 != UnknownEnum.Value_119))
+    if (!eleanor_challenge_active(UnknownEnum.Value_5) && (instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune ) && (arg0 != -1 && arg0 != UnknownEnum.Value_119) && !array_contains(global.GuardParameters.unblockable_animatronics, arg0))
     {
         beartrap_notif(arg0, !JumpscareImmune);
         

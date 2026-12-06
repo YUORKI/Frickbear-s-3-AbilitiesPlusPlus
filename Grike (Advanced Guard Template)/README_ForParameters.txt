@@ -12,6 +12,9 @@
 "unkillable_animatronics":
 	Makes these animatronics unable to be removed through any means (Browboy, Ultra Deathcoin, Ultra Hook, Deathcoin, Mini-Reaper, Ultra Bomb, Prize King).
 
+"unblockable_animatronics":
+	Makes these animatronics unable to be blocked through any means (Ultra Beartrap, Beartrap, Fredbear's Hearts).
+
 "upgrades":
 	The upgrades you start out with. These will remain in your inventory even if you switch to another guard. Be careful about giving the player multiple upgrades from the same upgrade tree (i.e. having both Overcharge and Overcharge+); It could lead to some unforeseen issues!
 

@@ -417,6 +417,7 @@ function set_guard_parameters(arg0 = global.Guard)
         lives_amount: 3,
         animatronics: [UnknownEnum.Value_16],
         unkillable_animatronics: [],
+        unblockable_animatronics: [],
         upgrades: [],
         minigames: [UnknownEnum.Value_1, UnknownEnum.Value_2, UnknownEnum.Value_8],
         consumables: [],
@@ -505,6 +506,17 @@ function set_guard_parameters(arg0 = global.Guard)
                 array_push(names, global.Descriptions[list[i]][0]);
             
             add_description_line(string("{0} cannot be removed by any means.", and_string(names)));
+        }
+
+        if (array_length(returnVal.unblockable_animatronics) > 0)
+        {
+            var list = struct.unblockable_animatronics;
+            names = [];
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[list[i]][0]);
+            
+            add_description_line(string("{0} cannot be blocked by any means.", and_string(names)));
         }
         
         if (array_length(returnVal.upgrades) > 0)
