@@ -15,7 +15,7 @@ if (Freeze == 0)
     var SE2 = 1100;
     var SE3 = 1;
     
-    if (input_check_pressed(UnknownEnum.Value_8))
+    if (input_check_pressed(UnknownEnum.Value_8) && !(array_contains(global.GuardParameters.disabled_tools, 2) || array_contains(global.GuardParameters.disabled_tools, 4)))
     {
         if (BossMode != UnknownEnum.Value_1)
         {
@@ -31,7 +31,7 @@ if (Freeze == 0)
         }
     }
     
-    if (input_check_pressed(UnknownEnum.Value_9))
+    if (input_check_pressed(UnknownEnum.Value_9) && !(array_contains(global.GuardParameters.disabled_tools, 3) || array_contains(global.GuardParameters.disabled_tools, 4)))
     {
         if (BossMode != UnknownEnum.Value_1)
         {
@@ -47,7 +47,7 @@ if (Freeze == 0)
         }
     }
     
-    if (input_check_pressed(UnknownEnum.Value_6) && !global.MaskDown)
+    if (input_check_pressed(UnknownEnum.Value_6) && !global.MaskDown && !(array_contains(global.GuardParameters.disabled_tools, 5)))
     {
         if (global.PanelUp)
         {
@@ -80,7 +80,7 @@ if (Freeze == 0)
         global.Cam = global.SavedCam;
     }
     
-    if (input_check_pressed(UnknownEnum.Value_11) && BossMode != UnknownEnum.Value_1 && !(guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29)))
+    if (input_check_pressed(UnknownEnum.Value_11) && BossMode != UnknownEnum.Value_1 && !(guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29) || array_contains(global.GuardParameters.disabled_tools, 0)))
     {
         if (global.Tools.Fan == 0)
         {
@@ -102,7 +102,7 @@ if (Freeze == 0)
     if (guard_ability(UnknownEnum.Value_29) && global.MaskDown)
         global.Temperature -= ((oCamera.FanSpeed * 4) / 60);
 
-    if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp))
+    if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp || array_contains(global.GuardParameters.disabled_tools, 1)))
     {
         if (global.Tools.Mask == 0)
         {
@@ -131,7 +131,7 @@ if (Freeze == 0)
             audio_bus_main.effects[0] = Muffler;
     }
     
-    global.Flashlight = input_check(UnknownEnum.Value_10) && global.Tools.Flashlight == 0 && !HandheldUp;
+    global.Flashlight = input_check(UnknownEnum.Value_10) && global.Tools.Flashlight == 0 && !HandheldUp && !(array_contains(global.GuardParameters.disabled_tools, 6));
     
     if (input_check_pressed(UnknownEnum.Value_10) && !HandheldUp)
     {

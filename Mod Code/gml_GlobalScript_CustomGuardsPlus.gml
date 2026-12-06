@@ -442,6 +442,7 @@ function set_guard_parameters(arg0 = global.Guard)
         minigame_token_multiplier: 1,
         blocked_token_multiplier: 1,
         minigame_power_gain: (arg0 == UnknownEnum.Value_178) ? 0.25 : 0,
+        disabled_tools: [],
         power_bonus_multiplier: 1,
         token_bonus_multiplier: 1,
         salvage_bonus_multiplier: 1,
@@ -669,6 +670,18 @@ function set_guard_parameters(arg0 = global.Guard)
         
         if (returnVal.minigame_power_gain != backup.minigame_power_gain)
             add_description_line(string("You restore {0}% power for every token earned from playing minigames.", returnVal.minigame_power_gain));
+
+        if (!array_compare(returnVal.disabled_tools, backup.disabled_tools))
+        {
+            var list = struct.disabled_tools;
+            names = [];
+            tools = ["Fan", "Mask", "Left Door", "Right Door", "Doors", "Monitor", "Flashlight"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, tools[list[i]]);
+
+            add_description_line(string("Disabled tools: {0}", and_string(names)));
+        }
         
         if (returnVal.starting_hour != backup.starting_hour)
         {

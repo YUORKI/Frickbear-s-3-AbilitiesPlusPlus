@@ -87,6 +87,9 @@
 "minigame_power_gain":
 	The amount of power gained for each token earned from minigames. Default is 0 for most guards, except for Sally whose default is 0.25.
 
+"disabled_tools":
+	Disable certain tools in the office.
+
 "power_bonus_multiplier":
 	A multiplier applied to the end-of-night bonus for leftover power. 
 
@@ -410,6 +413,16 @@ STARTING ITEMS:
  8. AR Mask
  9. Rewind Clock
 10. Fredbear's Hearts
+
+TOOLS:
+
+ 0. Fan
+ 1. Mask
+ 2. Left Door
+ 3. Right Door
+ 4. Doors
+ 5. Monitor
+ 6. Flashlight
 
 CHALLENGES:
 

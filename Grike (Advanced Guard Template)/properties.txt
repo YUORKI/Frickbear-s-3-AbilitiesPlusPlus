@@ -68,6 +68,7 @@
 		"minigame_token_multiplier": 1,
 		"blocked_token_multiplier":  1,
 		"minigame_power_gain":       0,
+		"disabled_tools":	     [ ],
 
 		"power_bonus_multiplier":    1,
 		"token_bonus_multiplier":    1,
