@@ -59,7 +59,7 @@ else if (Mode == "Active")
         Def_GFreddy += 1;
         if (Def_GFreddy == 4)
         {
-            BlockedAnimatronic() // fix this
+            BlockedAnimatronic()
             Def_GFreddy = 0;
         }
     }

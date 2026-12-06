@@ -63,12 +63,6 @@ else if (Mode == "Return")
     ReturnDegree += ((0 - ReturnDegree) / 10);
     Height = dcos(Timer * 4) * 512 * (Timer / 30);
     Aggro -= (Aggro / 10);
-    Def_Nightmari += 1;
-    if (Def_Nightmari == 4)  // fix this
-    {
-        BlockedAnimatronic()
-        Def_Nightmari = 0;
-    }
     
     if (Height <= -512)
     {
@@ -84,6 +78,12 @@ else if (Mode == "Return")
         instance_destroy(HandL);
         instance_destroy(HandR);
         Head = undefined;
+        Def_Nightmari += 1;
+        if (Def_Nightmari == 2)
+        {
+            BlockedAnimatronic()
+            Def_Nightmari = 0;
+        }
     }
 }
 

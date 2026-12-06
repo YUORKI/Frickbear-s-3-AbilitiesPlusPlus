@@ -62,7 +62,7 @@ if (global.Cam == Camera && global.CamUp && global.MonitorSystem == "Cameras")
             HeightSpeed = 10;
             block_tokens(,1);
             Def_NBB += 1;
-            if (Def_NBB == 2) // fix this
+            if (Def_NBB == 2)
             {
                 BlockedAnimatronic()
                 Def_NBB = 0;

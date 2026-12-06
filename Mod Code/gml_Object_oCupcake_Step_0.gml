@@ -12,16 +12,9 @@ if (x > 1600)
 if (place_meeting(x, y, o3DMouse) && mouse_check_button_pressed(mb_left) && Mode == "Wait")
 {
     audio_play_sound(SOUND_Clicked, 15, false);
-    block_tokens(,1);
+    block_tokens();
     Mode = "Fadeout";
     image_alpha = 2;
-    Def_Chica += 1;
-    
-    if (Def_Chica == 2)
-    {
-        BlockedAnimatronic()
-        Def_Chica = 0;
-    }
 }
 
 if (ceil(DeathTimer) == 0)

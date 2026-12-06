@@ -69,7 +69,7 @@ else if (Mode == "Door" && ((global.Flashlight && abs(FlashX) > 400 && abs(Flash
             reverb_sound(SOUND_Caught, -256 * Side, 0, false, 1);
             Cooldown = lerp(16, 8, AI / 20);
             Def_Plush += 1;
-            if (Def_Plush >= 3) // change this
+            if (Def_Plush >= 3)
             {
                 BlockedAnimatronic()
                 Def_Plush = 0;

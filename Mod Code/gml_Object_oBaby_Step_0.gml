@@ -26,4 +26,9 @@ if (Initialize && AI > 0)
     Initialize = false;
 }
 
+if (BidybabsLeft == 0 && !Def_baby && !Initialize) // fix this
+{
+    BlockedAnimatronic();
+    Def_baby = true;
+}
 depth = 80;

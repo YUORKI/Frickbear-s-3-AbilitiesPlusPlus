@@ -1,13 +1,10 @@
 ID = UnknownEnum.Value_26;
 Initialize = true;
 BidybabsLeft = 0;
+Def_baby = false;
 
 if (global.Timer > 348)
     instance_destroy();
-
-if (BidybabsLeft <= 0 && global.AILevels[ID] > 0 && Initialize == false) // fix this
-    BlockedAnimatronic();
-
 
 function jumpscare_at_6AM()
 {
