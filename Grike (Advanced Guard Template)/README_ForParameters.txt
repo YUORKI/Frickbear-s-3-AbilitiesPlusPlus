@@ -255,7 +255,7 @@ GUARD ABILITIES:
 27. Your ability is randomized each round.
 28. You may freely pick between any bonus ability at the start of your run.
 29. The temperature meter is replaced by a panic meter. Your panic increases when dealing with animatronics, and can be decreased by using your mask.
-30. (WIP) The night will not end until you've fend off animatronics a certain amount of times (Base 4). The amount needed increases each round (Base 2).
+30. (WIP) The night will not end until you've fend off animatronics a certain amount of times. The amount needed increases each round. (The puppet can be "fended off" when the box starts running out.)
 
 
 UPGRADES:
