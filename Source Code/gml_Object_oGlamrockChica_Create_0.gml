@@ -29,8 +29,8 @@ SOUND_Look = skin_sound(sfxWhipCrack, ID, "sq_whip");
 SOUND_Complete = skin_sound(sfxRoxyComplete, ID, "sq_complete");
 SOUND_PizzaPluck = skin_sound(sfxPluck, ID, "sq_pluck");
 SOUND_PizzaSplat = skin_sound(sfxPizzaSplat, ID, "sq_splat");
-SOUND_Appear = skin_sound_generate_array(get_misc_voicelines(ID, "Appear"), ID, "sq_appear");
-SOUND_Fed = skin_sound_generate_array(get_misc_voicelines(ID, "Fed"), ID, "sq_complete");
+SOUND_Appear = skin_sound_generate_array(get_misc_voicelines(ID, "Appear"), ID, "voc_appear");
+SOUND_Fed = skin_sound_generate_array(get_misc_voicelines(ID, "Fed"), ID, "voc_complete");
 
 function reset_timer(arg0)
 {

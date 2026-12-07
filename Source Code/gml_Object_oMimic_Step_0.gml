@@ -1,6 +1,9 @@
 var ID = UnknownEnum.Value_73;
 var AI = global.AILevels[ID];
 
+if (!audio_is_playing(SOUND_Static))
+    audio_play_sound(SOUND_Static, 99, true);
+
 if (AI > 0 && !Activated)
 {
     Activated = true;
@@ -30,9 +33,6 @@ if (KillTimer <= 0)
 
 KillTimer -= 0.016666666666666666;
 MovementTimer -= 0.016666666666666666;
-
-if (!audio_is_playing(SOUND_Static))
-    audio_play_sound(SOUND_Static, 99, true);
 
 enum UnknownEnum
 {

@@ -37,13 +37,14 @@ for (var i = 0; i < array_length(ModsMenu ? ModNames : SorterArray); i++)
         if (mouse_check_button_pressed(mb_left))
         {
             Active = false;
+            var DataSize = ModsMenu ? array_length(ModNames) : 202;
             
             with (instance_create_depth(-240, 0, depth - 1, oExtras_AnimatronicGallery))
             {
                 CurrentChar = i;
                 UnlockedArray = other.ModsMenu ? array_create(array_length(other.ModNames), true) : other.UnlockedArray;
                 ModMode = other.ModsMenu;
-                generate_extras_descriptions(other.ModsMenu, other.ModsMenu ? array_length(other.ModNames) : 202);
+                generate_extras_descriptions(other.ModsMenu, DataSize);
             }
             
             audio_play_sound(sfxClick, 5, false);

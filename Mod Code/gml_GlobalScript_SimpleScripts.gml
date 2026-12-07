@@ -429,11 +429,6 @@ function win_night()
     
     if (is_numeric(global.Night))
     {
-        var Earnings = max(round(global.Power * 0.1 * 100) / 100, 0) + (round(global.Tokens * 0.1 * 10) / 10);
-        
-        if (!(guard_ability(UnknownEnum.Value_6) || guard_ability(UnknownEnum.Value_12)))
-            earn_money(Earnings);
-        
         global.StartRoom = MidnightCutscnes;
         global.SavedTime = global.RunTime;
         create_save();
@@ -484,11 +479,6 @@ function win_night()
     {
         if (global.Tokens >= 150)
             unlock_guard(UnknownEnum.Value_8);
-        
-        var Earnings = max(round(global.Power * 0.1 * 100 * (1 / lerp(global.NightSpeedup, 1, 0.5))) / 100, 0) + (round(global.Tokens * 0.1 * 10) / 10);
-        
-        if (!(guard_ability(UnknownEnum.Value_6) || guard_ability(UnknownEnum.Value_12)))
-            earn_money(Earnings);
         
         instance_destroy(oAnimatronicParent);
         audio_stop_all();

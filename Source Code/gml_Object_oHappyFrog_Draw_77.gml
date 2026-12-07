@@ -120,7 +120,10 @@ if (TimeToActivate > 0 && AI > 0)
 }
 
 if (AI > 0)
-    oHappyFrogTablet.sprite_index = SPRITE_Tablet;
+{
+    with (oHappyFrogTablet)
+        sprite_index = other.SPRITE_Tablet;
+}
 
 if (!global.PanelUp && TabletUp)
     TabletUp = false;

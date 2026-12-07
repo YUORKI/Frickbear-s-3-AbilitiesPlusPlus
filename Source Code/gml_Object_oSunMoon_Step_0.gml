@@ -27,7 +27,7 @@ if (!global.CamUp && WaitForLower)
 
 var BlindsOpen = instance_find(oWindowBlinds, 1).Open;
 
-if (BlindsOpen && !IgnitedFreddyFreeze)
+if (BlindsOpen && !IgnitedFreddyFreeze && !global.PanelUp)
 {
     if (AnimMode == 0 && KillTimer == 0)
     {

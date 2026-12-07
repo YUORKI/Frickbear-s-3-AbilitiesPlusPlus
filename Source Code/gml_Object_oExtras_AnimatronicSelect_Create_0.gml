@@ -92,6 +92,7 @@ function get_mod_tiles()
 get_mod_tiles();
 ModsMenu = false;
 ShowStickers = false;
+SelectedTile = -1;
 
 function show_stickers_checkbox(arg0, arg1, arg2)
 {

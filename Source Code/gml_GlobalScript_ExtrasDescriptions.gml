@@ -1,6 +1,14 @@
 function string_to_int_before_underscore(arg0)
 {
-    return int64(string_copy(arg0, 0, 2)) - 1;
+    try
+    {
+        var ReturnVal = int64(string_copy(arg0, 0, 2)) - 1;
+        return ReturnVal;
+    }
+    catch (_exception)
+    {
+        show_message(string("ERR: Your skin file \"{0}\" does not start with a number, and thus cannot be read.", arg0));
+    }
 }
 
 function get_jumpscares_per_char(arg0)
@@ -534,7 +542,7 @@ function generate_extras_descriptions(arg0, arg1)
         var DebutData = get_animatronic_debut(Character);
         ExtrasDatabase[Character] = 
         {
-            Name: global.Descriptions[Character][0],
+            Name: arg0 ? "" : global.Descriptions[Character][0],
             Debut: arg0 ? "" : (DebutData.Name + " (" + string((DebutData.Year > 2026) ? "TBA" : DebutData.Year) + ")"),
             Desc: ["No data on this animatronic is available.", "What are you looking at me for? I don't know anything about this one either!"],
             Jumpscares: (arg0 || get_jumpscare(Character) == sNOTHING) ? [] : get_jumpscare_templates(Character, get_jumpscare(Character)),
@@ -554,7 +562,6 @@ function generate_extras_descriptions(arg0, arg1)
         {
             var filename = working_directory + "skins/" + folders[i] + "/" + "data.txt";
             var file = file_find_first(filename, 0);
-            show_debug_message("FILE FOUND: " + string(file) + " for animatronic " + string(i));
             var parsedjson = "";
             var uniqueVoiceLines = false;
             
@@ -584,7 +591,6 @@ function generate_extras_descriptions(arg0, arg1)
             
             if (JumpscareSpriteNumber > 1)
             {
-                show_debug_message("MORE THAN 1 JUMPSCARE!!");
                 JumpscareSprites = [];
                 
                 for (var j = 1; j <= JumpscareSpriteNumber; j++)
@@ -595,9 +601,8 @@ function generate_extras_descriptions(arg0, arg1)
                 }
             }
             
-            show_debug_message(JumpscareSprites);
             var _JumpSprite = skin_sprite_from_directory(sJumpscare_Freddy, working_directory + "skins/" + folders[i] + "/sprites", JumpscareSprites, 1);
-            show_debug_message(string("{0} integer: {1}", folders[i], _JumpID));
+            show_debug_message(string("Loading {0}...", folders[i]));
             ExtrasDatabase[TileCount].Jumpscares = get_jumpscare_templates(_JumpID, _JumpSprite, (parsedjson != "") ? variable_struct_get(parsedjson, "JumpscarePositions") : []);
             
             if (uniqueVoiceLines)

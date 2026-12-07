@@ -4,13 +4,8 @@ FadeoutAlpha = 0;
 shader_reset();
 var Bonus_Power = max(round(global.Power * 0.1 * 100) / 100, 0);
 var Bonus_Tokens = round(global.Tokens * 0.1 * 10) / 10;
-
-if (global.Night == "Endless")
-{
-    Bonus_Power *= global.GuardParameters.power_bonus_multiplier;
-    Bonus_Tokens *= global.GuardParameters.token_bonus_multiplier;
-}
-
+Bonus_Power *= global.GuardParameters.power_bonus_multiplier;
+Bonus_Tokens *= global.GuardParameters.token_bonus_multiplier;
 Bonus_Power /= lerp(1, global.NightSpeedup, 0.5);
 
 if (guard_ability(UnknownEnum.Value_15))
@@ -25,6 +20,8 @@ if (!(guard_ability(UnknownEnum.Value_6) || guard_ability(UnknownEnum.Value_12))
             TargetOffset = -32;
             DollarAmount = Bonus_Power;
         }
+        
+        earn_money(Bonus_Power);
     }
     
     if (Bonus_Tokens != 0)
@@ -34,6 +31,8 @@ if (!(guard_ability(UnknownEnum.Value_6) || guard_ability(UnknownEnum.Value_12))
             TargetOffset = 32;
             DollarAmount = Bonus_Tokens;
         }
+        
+        earn_money(Bonus_Tokens);
     }
 }
 

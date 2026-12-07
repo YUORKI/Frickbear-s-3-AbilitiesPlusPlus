@@ -21,7 +21,7 @@ if (surface_get_target() != global.CamSurfaceAlt)
     draw_clear_alpha(c_black, 1);
 }
 
-draw_sprite(sCameraViews, global.TVCam[1] - 1, 0, 0);
+draw_sprite(oWall.SPRITE_Cameras, global.TVCam[1] - 1, 0, 0);
 surface_reset_target();
 
 while (!ds_priority_empty(depth_queue))
