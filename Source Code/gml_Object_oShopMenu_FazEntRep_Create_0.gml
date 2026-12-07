@@ -7,7 +7,7 @@ var PossibleChars = [];
 
 for (var i = 0; i <= 90; i++)
 {
-    if (!array_contains(global.AllTimeSalvages, i))
+    if (!array_contains(global.AllTimeSalvages, i) && !array_contains(global.GuardParameters.disabled_animatronics, i))
         array_push(PossibleChars, i);
 }
 

@@ -16,6 +16,8 @@ if (Selected)
     {
         for (var i = 0; i < array_length(SelectedAnimatronics); i++)
         {
+            if (array_contains(global.GuardParameters.disabled_animatronics, i))
+                continue;
             if (SelectedAnimatronics[i])
             {
                 array_push(global.AllTimeSalvages, Choices[i].ID);
