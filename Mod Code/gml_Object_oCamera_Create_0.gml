@@ -160,6 +160,7 @@ global.DoorGen = 0;
 global.Power = global.GuardParameters.starting_power;
 global.Tokens = global.GuardParameters.starting_tokens;
 global.Temperature = 0;
+global.Temperature += global.GuardParameters.starting_temperature;
 global.CupcakeMeter = 0;
 MinTokens = 0;
 MinTemperature = 0;
