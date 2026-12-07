@@ -418,6 +418,7 @@ function set_guard_parameters(arg0 = global.Guard)
         animatronics: [UnknownEnum.Value_16],
         unkillable_animatronics: [],
         unblockable_animatronics: [],
+        disabled_animatronics: [],
         upgrades: [],
         minigames: [UnknownEnum.Value_1, UnknownEnum.Value_2, UnknownEnum.Value_8],
         consumables: [],
@@ -438,6 +439,7 @@ function set_guard_parameters(arg0 = global.Guard)
         starting_power: 100,
         starting_tokens: 0,
         starting_hour: 3,
+        starting_temperature: 0,
         inventory_size: 5,
         minigame_token_multiplier: 1,
         blocked_token_multiplier: 1,
@@ -519,7 +521,18 @@ function set_guard_parameters(arg0 = global.Guard)
             
             add_description_line(string("{0} cannot be blocked by any means.", and_string(names)));
         }
-        
+
+        if (array_length(returnVal.disabled_animatronics) > 0)
+        {
+            var list = struct.disabled_animatronics;
+            names = [];
+
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, global.Descriptions[list[i]][0]);
+
+            add_description_line(string("{0} cannot appear.", and_string(names)));
+        }
+
         if (array_length(returnVal.upgrades) > 0)
         {
             var list = struct.upgrades;
@@ -658,6 +671,9 @@ function set_guard_parameters(arg0 = global.Guard)
         
         if (returnVal.starting_tokens != backup.starting_tokens)
             add_description_line(string("You start each night with {0} tokens.", returnVal.starting_tokens));
+
+        if (returnVal.starting_temperature != backup.starting_temperature)
+            add_description_line(string("Start each night at {0} temperature.", returnVal.starting_temperature));
         
         if (returnVal.inventory_size != backup.inventory_size)
             add_description_line(string("Your inventory can hold {0} items at once.", returnVal.inventory_size));
