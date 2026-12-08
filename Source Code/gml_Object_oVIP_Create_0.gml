@@ -17,6 +17,7 @@ Frame = 0;
 PigSurf = -1;
 LoopFrame = 0;
 VisualTokenQuota = 0;
+Def_VIP = 0;
 Frame = 999;
 RealQuota = 0;
 

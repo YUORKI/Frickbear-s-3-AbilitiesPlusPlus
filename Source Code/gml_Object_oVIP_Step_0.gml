@@ -29,7 +29,7 @@ YOffset += YOffsetSpeed;
 YOffsetSpeed = lerp(YOffsetSpeed, (1 - YOffset) * 0.25, 0.3);
 var NightScaler = lerp(global.NightSpeedup, 1, 0.5) / 2;
 var TokensPer = floor(lerp(5, 10, AI / 20) * NightScaler);
-RealQuota = floor((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer);
+RealQuota = floor(((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer) / global.GuardParameters.time_rate);
 
 if (Frame == 90)
 {
@@ -41,6 +41,14 @@ if (Frame == 90)
         
         if (array_length(SuccessQuotes) > 0)
         {
+            Def_VIP++; 
+
+            If (Def_VIP == 2)
+            {
+                BlockedAnimatronic();
+                Def_VIP = 0;
+            }
+            
             reverb_sound(SuccessQuotes[Successes], 500, 0, false, 2, 1, 0);
             Successes = (Successes + 1) % array_length(SuccessQuotes);
         }
