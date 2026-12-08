@@ -28,6 +28,7 @@ if (instance_exists(oScraptrap))
     var ButtY = 32;
     draw_set_font(global.FontW97White);
     var Tasks = oScraptrap.Tasks;
+    var remaining_tasks = array_length(Tasks);
     
     for (var i = 0; i < array_length(Tasks); i++)
     {
@@ -51,9 +52,12 @@ if (instance_exists(oScraptrap))
             if (TaskProgress >= 100)
             {
                 TaskRunning = -1;
+                remaining_tasks -= 1;
+                if (remaining_tasks == 0)
+                    BlockedAnimatronic();
                 array_delete(oScraptrap.Tasks, i, 1);
                 audio_play_sound(oScraptrap.SOUND_TaskDone, 40, false);
-                block_tokens();
+                block_tokens(,1);
                 TaskProgress = 0;
                 continue;
             }

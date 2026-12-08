@@ -32,7 +32,7 @@ if (BeforeEnd && time_to_beat(TrackPos) >= 7.5)
     if (Score >= 50)
     {
         audio_play_sound(oDJMusicMan.SOUND_Pass, 10, false);
-        block_tokens(1);
+        block_tokens(1,1);
         Head.Success = 1;
     }
     else
@@ -67,6 +67,7 @@ if (!audio_is_playing(BackingTrack) && Completed && ShowBar)
         YStretchSpeed = 1.25;
         YSpeed = 10;
         reverb_sound(choose_from_array(SOUND_Win), 0, 500, false, 2, 0.5, 0.25);
+        BlockedAnimatronic();
     }
     
     with (Head)

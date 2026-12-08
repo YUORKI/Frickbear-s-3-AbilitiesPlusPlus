@@ -39,6 +39,12 @@ switch (Mode)
         Speed -= 0.003;
         Frame = 0;
         
+        if (Def_Candy)
+        {
+            BlockedAnimatronic();
+            Def_Candy = false;
+        }
+        
         if (WaitTime <= 10 && !audio_is_playing(SOUND_Countdown))
             simple_sound(SOUND_Countdown, 500, 250, true, 0.3);
         
@@ -48,6 +54,7 @@ switch (Mode)
             Mode = 0;
             audio_play_sound(SOUND_Appear, 5, false, 1);
             audio_stop_sound(SOUND_Countdown);
+            Def_Candy = true;
         }
         
         break;

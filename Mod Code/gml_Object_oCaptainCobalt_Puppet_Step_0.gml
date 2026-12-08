@@ -178,6 +178,12 @@ if (((global.Flashlight && point_distance(o3DMouse.x, o3DMouse.y, HeadX, HeadY) 
         {
             PuppetSlots[other.SlotID] = false;
             PuppetsActive--;
+
+            if (PuppetsActive == 0 && !Def_Cobalt)
+            {
+                BlockedAnimatronic();
+                Def_Cobalt = true;
+            }
         }
     }
 }

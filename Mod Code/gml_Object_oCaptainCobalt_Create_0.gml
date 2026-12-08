@@ -15,6 +15,7 @@ SOUND_Scare3 = skin_sound_generate_array(get_misc_voicelines(ID, "Kit_Scare"), I
 SOUND_Scare4 = skin_sound_generate_array(get_misc_voicelines(ID, "Bawson_Scare"), ID, "voc_flashed4");
 SOUND_Scare5 = skin_sound_generate_array(get_misc_voicelines(ID, "Renard_Scare"), ID, "voc_flashed5");
 PuppetsActive = 0;
+Def_Cobalt = false;
 PuppetPositions = [[736, 576, -135], [720, 808, -60], [952, 720, 75], [1224, 552, -150], [1408, 752, 15], [1512, 560, 165], [1736, 744, -60], [1856, 552, -180], [1968, 824, 45]];
 PuppetSlots = array_create(array_length(PuppetPositions), false);
 PuppetsToSummon = 0;

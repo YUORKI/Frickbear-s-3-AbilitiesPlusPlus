@@ -6,6 +6,7 @@ SPRITE_TV = skin_sprite(sTVCandy, ID, ["sprite_05.png", "sprite_06.png"]);
 SOUND_Appear = skin_sound(sfxWindowScare, ID, "sq_scare");
 SOUND_Countdown = skin_sound(sfxClockTickdown, ID, "sq_countdown");
 WaitTime = 999;
+Def_Candy = false;
 Head = instance_create_layer(x, y, "Behind_Wall", oOfficeSprite);
 Head.sprite_index = SPRITE_Head;
 Body = instance_create_layer(x, y, "Behind_Wall", oOfficeSprite);

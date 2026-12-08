@@ -65,6 +65,7 @@ if (Mode == "PowerOut")
     else if (Timer <= -0.5)
     {
         global.Brightness = global.BaseBrightness;
+        BlockedAnimatronic();
         instance_destroy();
     }
     

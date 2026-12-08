@@ -8,6 +8,8 @@ if (PuppetCountdown <= 0 && array_contains(PuppetSlots, false))
     var LowerPuppetCount = lerp(0.5, 2.5, AI / 20);
     var UpperPuppetCount = lerp(1.5, 3.5, AI / 20);
     
+    Def_Cobalt = false;
+    
     if (PuppetsToSummon == 0)
         PuppetsToSummon = round(random_range(LowerPuppetCount + 0.01, UpperPuppetCount - 0.01));
     

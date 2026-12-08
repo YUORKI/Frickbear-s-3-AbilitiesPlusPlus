@@ -120,6 +120,7 @@ if (ConfirmButtonHover && mouse_check_button_pressed(mb_left) && Choice != -1)
                 notification(other.MessageDefeat, 2);
                 instance_destroy(oMimicSuit);
                 Active = false;
+                BlockedAnimatronic();
                 audio_stop_sound(oMimic.SOUND_Static);
             }
         }

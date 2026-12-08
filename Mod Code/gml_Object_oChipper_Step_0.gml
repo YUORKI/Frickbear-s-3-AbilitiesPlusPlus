@@ -34,6 +34,7 @@ else if (PicklesConverted)
         reverb_sound(voc_Chipper_SecretLaugh, 0, 0, false, 1);
     else
         reverb_sound(choose_from_array(SOUND_Purchase), 0, 0, false, 1);
+        BlockedAnimatronic();
     
     PicklesConverted = false;
     
