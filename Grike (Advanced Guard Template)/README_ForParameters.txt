@@ -15,7 +15,7 @@
 "unblockable_animatronics":
 	Makes these animatronics unable to be blocked through any means (Ultra Beartrap, Beartrap, Fredbear's Hearts).
 
-"disabled_animatronics":
+"disabled_animatronics": -- by Slushiepawp
 	Excludes these animatronic IDs from being rolled in the salvage selection pool and from appearing in the FazEnt Representative shop. Defaults to [ ] (none disabled), and may still be added or triggered through starting rosters, summoners, or other special modes/items unless explicitly guarded there.
 
 "upgrades":
@@ -78,7 +78,7 @@
 "starting_hour":
 	Sets what hour you start in. 1 - 12 AM | 2 - 3 AM | 3 - 4 AM | 4 - 4:30 AM
 
-"starting_temperature":
+"starting_temperature": -- by Slushiepawp
 	Sets a starting temperature offset at the beginning of each night (default is 0). Positive values start warmer and negative values start cooler; can be combined with "temperature_rate".
 
 "inventory_size":
