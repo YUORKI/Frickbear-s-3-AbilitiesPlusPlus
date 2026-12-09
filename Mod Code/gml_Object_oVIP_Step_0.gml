@@ -29,7 +29,7 @@ YOffset += YOffsetSpeed;
 YOffsetSpeed = lerp(YOffsetSpeed, (1 - YOffset) * 0.25, 0.3);
 var NightScaler = lerp(global.NightSpeedup, 1, 0.5) / 2;
 var TokensPer = floor(lerp(5, 10, AI / 20) * NightScaler);
-RealQuota = floor(((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer) / global.GuardParameters.time_rate);
+RealQuota = floor((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer);
 
 if (Frame == 90)
 {
@@ -38,17 +38,9 @@ if (Frame == 90)
     if (global.Tokens >= RealQuota)
     {
         audio_play_sound(SOUND_Sparkle, 10, false);
-        
-        if (array_length(SuccessQuotes) > 0)
-        {
-            Def_VIP++; 
 
-            If (Def_VIP == 2)
-            {
-                BlockedAnimatronic();
-                Def_VIP = 0;
-            }
-            
+        if (array_length(SuccessQuotes) > 0)
+        {            
             reverb_sound(SuccessQuotes[Successes], 500, 0, false, 2, 1, 0);
             Successes = (Successes + 1) % array_length(SuccessQuotes);
         }
@@ -63,6 +55,13 @@ if (Frame == 150)
 {
     FadingOut = true;
     PositionSpeed = 0.1;
+    Def_VIP++; 
+
+    if (Def_VIP == 2)
+    {
+        BlockedAnimatronic();
+        Def_VIP = 0;
+    }
 }
 
 if (VisualTokenQuota < RealQuota && Frame >= 150)

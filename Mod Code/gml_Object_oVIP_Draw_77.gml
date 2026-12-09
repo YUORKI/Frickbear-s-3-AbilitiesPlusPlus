@@ -22,7 +22,7 @@ draw_set_halign(fa_left);
 draw_surface(PigSurf, 638 - BoxWidth, 2 + oCamera.TokenBoxOffset);
 draw_text_color(644 - BoxWidth, 3 + oCamera.TokenBoxOffset, "Tokens: ", c_white, c_white, c_white, c_white, 1);
 draw_set_halign(fa_right);
-draw_text_color(632, 3 + oCamera.TokenBoxOffset, string(floor(global.Tokens)) + " / " + string(floor(VisualTokenQuota)), c_white, c_white, c_white, c_white, 1);
+draw_text_color(632, 3 + oCamera.TokenBoxOffset, string(floor(global.Tokens)) + " / " + string(floor(VisualTokenQuota * global.GuardParameters.time_rate)), c_white, c_white, c_white, c_white, 1);
 surface_reset_target();
 
 enum UnknownEnum
