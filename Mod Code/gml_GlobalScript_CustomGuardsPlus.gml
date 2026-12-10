@@ -728,7 +728,13 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("Your temperature rises {0}x as fast.", returnVal.temperature_rate));
 
         if (returnVal.time_rate != backup.time_rate)
-            add_description_line(string("Time progresses at {0}x speed.", returnVal.time_rate));
+        {
+            if (returnVal.time_rate > 1)
+                add_description_line(string("Time progresses at {0}x speed.", round(returnVal.time_rate)));
+            else
+                add_description_line(string("Time progresses at {0}x speed.", returnVal.time_rate));
+        }
+            
         
         if (returnVal.aggro_multiplier != backup.aggro_multiplier)
             add_description_line(string("Animatronics will be {0}x as aggressive.", returnVal.aggro_multiplier));
