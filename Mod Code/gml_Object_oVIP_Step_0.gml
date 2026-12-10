@@ -4,6 +4,7 @@ var AnchorX = 640;
 var AnchorY = 160;
 var Interval = 60;
 var NightTimer = global.Timer - ((1 - (1 / global.NightSpeedup)) * 360);
+var NightTimerToken = (global.Timer / round(global.GuardParameters.time_rate)) - ((1 - (1 / global.NightSpeedup)) * 360);
 
 if (AI <= 0)
     exit;
@@ -29,7 +30,7 @@ YOffset += YOffsetSpeed;
 YOffsetSpeed = lerp(YOffsetSpeed, (1 - YOffset) * 0.25, 0.3);
 var NightScaler = lerp(global.NightSpeedup, 1, 0.5) / 2;
 var TokensPer = floor(lerp(5, 10, AI / 20) * NightScaler);
-RealQuota = floor((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer);
+RealQuota = floor((floor(max(NightTimerToken - 1, 0) / Interval) + 1) * TokensPer);
 
 if (Frame == 90)
 {
@@ -57,14 +58,13 @@ if (Frame == 150)
     PositionSpeed = 0.1;
     Def_VIP++; 
 
-    if (Def_VIP == 2)
+    if ((Def_VIP % 2) == 0)
     {
         BlockedAnimatronic();
-        Def_VIP = 0;
     }
 }
 
-if (VisualTokenQuota < RealQuota && Frame >= 150)
+if (VisualTokenQuota < (RealQuota * (Def_VIP + 1)) && Frame >= 150)
 {
     VisualTokenQuota += 0.25;
     
