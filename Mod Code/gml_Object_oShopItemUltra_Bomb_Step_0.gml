@@ -14,6 +14,7 @@ if (Hovered && mouse_check_button_pressed(mb_left))
         notification(string("{0} has been removed!", global.Descriptions[targID][0]), 2);
         instance_destroy(get_animatronic_object(targID));
         play_deathcoin_voiceline(targID);
+        BlockedAnimatronic();
     }
     
     deplete_uses();

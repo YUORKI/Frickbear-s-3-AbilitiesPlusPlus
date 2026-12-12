@@ -33,6 +33,7 @@ if (array_length(Killables) > 0)
             audio_play_sound(sfxMetalImpact, 25, false);
             instance_destroy(get_animatronic_object(other.AnimatronicToKill));
             play_deathcoin_voiceline(other.AnimatronicToKill);
+            BlockedAnimatronic();
         }
     };
 }

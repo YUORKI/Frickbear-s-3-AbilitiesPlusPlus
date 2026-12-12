@@ -16,6 +16,7 @@ KillFunction = function(arg0)
     instance_destroy(get_animatronic_object(arg0));
     play_deathcoin_voiceline(arg0);
     x = OriginalX;
+    BlockedAnimatronic();
 };
 
 Value = speedup_item_price(UnknownEnum.Value_9);

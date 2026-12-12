@@ -25,6 +25,7 @@ KillFunction = function(arg0)
     }
     
     play_deathcoin_voiceline(arg0);
+    BlockedAnimatronic();
     
     if (PaidMode)
     {
