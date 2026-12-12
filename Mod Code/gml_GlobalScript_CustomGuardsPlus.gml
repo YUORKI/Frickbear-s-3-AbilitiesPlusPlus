@@ -445,6 +445,7 @@ function set_guard_parameters(arg0 = global.Guard)
         blocked_token_multiplier: 1,
         minigame_power_gain: (arg0 == UnknownEnum.Value_178) ? 0.25 : 0,
         disabled_tools: [],
+        energy_usage_tools: [],
         power_bonus_multiplier: 1,
         token_bonus_multiplier: 1,
         salvage_bonus_multiplier: 1,
@@ -691,7 +692,7 @@ function set_guard_parameters(arg0 = global.Guard)
         {
             var list = struct.disabled_tools;
             names = [];
-            tools = ["Fan", "Mask", "Left Door", "Right Door", "Doors", "Monitor", "Flashlight"]
+            tools = ["Fan", "Flashlight", "Left Door", "Right Door", "Doors", "Monitor", "Mask"]
             
             for (var i = 0; i < array_length(list); i++)
                 array_push(names, tools[list[i]]);
@@ -699,6 +700,18 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("Disabled tools: {0}", and_string(names)));
         }
         
+        if (!array_compare(returnVal.energy_usage_tools, backup.energy_usage_tools))
+        {
+            var list = struct.energy_usage_tools;
+            names = [];
+            tools = ["Fan", "Flashlight", "Left Door", "Right Door", "Doors", "Monitor"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, tools[list[i]]);
+
+            add_description_line(string("These tools don't use energy: {0}", and_string(names)));
+        }
+
         if (returnVal.starting_hour != backup.starting_hour)
         {
             if (returnVal.starting_hour <= 1)

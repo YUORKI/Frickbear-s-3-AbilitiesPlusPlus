@@ -102,7 +102,7 @@ if (Freeze == 0)
     if (guard_ability(UnknownEnum.Value_29) && global.MaskDown)
         global.Temperature -= ((oCamera.FanSpeed * 4) / 60);
 
-    if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp || array_contains(global.GuardParameters.disabled_tools, 1)))
+    if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp || array_contains(global.GuardParameters.disabled_tools, 6)))
     {
         if (global.Tools.Mask == 0)
         {
@@ -131,7 +131,7 @@ if (Freeze == 0)
             audio_bus_main.effects[0] = Muffler;
     }
     
-    global.Flashlight = input_check(UnknownEnum.Value_10) && global.Tools.Flashlight == 0 && !HandheldUp && !(array_contains(global.GuardParameters.disabled_tools, 6));
+    global.Flashlight = input_check(UnknownEnum.Value_10) && global.Tools.Flashlight == 0 && !HandheldUp && !(array_contains(global.GuardParameters.disabled_tools, 1));
     
     if (input_check_pressed(UnknownEnum.Value_10) && !HandheldUp)
     {
@@ -193,6 +193,21 @@ if (InfinitePowerCutoffTime <= 0)
         InterpretedUsage -= global.CamUp;
         InterpretedUsage *= 2;
     }
+
+    if (array_contains(global.GuardParameters.energy_usage_tools, 0))
+        InterpretedUsage -= global.Fan;  
+
+    if (array_contains(global.GuardParameters.energy_usage_tools, 1))
+        InterpretedUsage -= global.Flashlight;
+
+    if (array_contains(global.GuardParameters.energy_usage_tools, 2) || array_contains(global.GuardParameters.energy_usage_tools, 4))
+        InterpretedUsage -= global.Doors[0];
+
+    if (array_contains(global.GuardParameters.energy_usage_tools, 3) || array_contains(global.GuardParameters.energy_usage_tools, 4))
+        InterpretedUsage -= global.Doors[1];    
+
+    if (array_contains(global.GuardParameters.energy_usage_tools, 5))
+        InterpretedUsage -= global.CamUp;
     
     drain_power((DrainRate * InterpretedUsage * global.GuardParameters.power_rate) / 180);
     

@@ -423,12 +423,12 @@ STARTING ITEMS:
 TOOLS:
 
  0. Fan
- 1. Mask
+ 1. Flashlight
  2. Left Door
  3. Right Door
  4. Doors
  5. Monitor
- 6. Flashlight
+ 6. Mask 
 
 CHALLENGES:
 
