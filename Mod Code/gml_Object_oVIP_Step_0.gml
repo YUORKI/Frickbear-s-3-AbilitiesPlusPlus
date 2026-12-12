@@ -30,7 +30,14 @@ var NightScaler = lerp(global.NightSpeedup, 1, 0.5) / 2;
 var TokensPer = floor(lerp(5, 10, AI / 20) * NightScaler);
 
 if (global.GuardParameters.time_rate > 1)
-    RealQuota = floor((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer) / (round(global.GuardParameters.time_rate) - Def_VIP);
+{
+    var IhateVip = [0,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5]
+
+    if (global.NightSpeedup == 1)
+        RealQuota = (IhateVip[AI]) * (Def_VIP + 1);
+    else
+        RealQuota = floor((IhateVip[AI] + (global.NightSpeedup)) * (Def_VIP + 1));
+}
 else
     RealQuota = floor((floor(max(NightTimer - 1, 0) / Interval) + 1) * TokensPer);
 
@@ -67,22 +74,12 @@ if (Frame == 150)
     }
 }
 
-if (Frame >= 150)
+if (VisualTokenQuota < RealQuota && Frame >= 150)
 {
-    if (VisualTokenQuota < RealQuota && global.GuardParameters.time_rate <= 1)
-    {
-        VisualTokenQuota += 0.25;
-        
-        if ((VisualTokenQuota % 1) == 0)
-            audio_play_sound(SOUND_Tick, 3, false);
-    }
-    else if (VisualTokenQuota != RealQuota && global.GuardParameters.time_rate > 1)
-    {
-        VisualTokenQuota == RealQuota;
-        
-        if ((VisualTokenQuota % 1) == 0)
-            audio_play_sound(SOUND_Tick, 3, false);
-    }
+    VisualTokenQuota += 0.25;
+    
+    if ((VisualTokenQuota % 1) == 0)
+        audio_play_sound(SOUND_Tick, 3, false);
 }
 
 Frame++;
