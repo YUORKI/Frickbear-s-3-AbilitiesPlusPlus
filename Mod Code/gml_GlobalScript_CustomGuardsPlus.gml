@@ -415,6 +415,8 @@ function set_guard_parameters(arg0 = global.Guard)
     var backup = 
     {
         lives_amount: 3,
+        perma_death: false,
+        perma_unblockable: false,
         animatronics: [UnknownEnum.Value_16],
         unkillable_animatronics: [],
         unblockable_animatronics: [],
@@ -489,6 +491,12 @@ function set_guard_parameters(arg0 = global.Guard)
 
         if (returnVal.lives_amount != backup.lives_amount)
             add_description_line(string("You have {0} Lives.", returnVal.lives_amount));
+
+        if (returnVal.perma_death != backup.perma_death)
+            add_description_line("Any jumpscare will immediately end your run.");
+
+        if (returnVal.perma_unblockable != backup.perma_unblockable)
+            add_description_line("Any jumpscare cannot be blocked");
         
         if (!array_compare(returnVal.animatronics, backup.animatronics))
         {

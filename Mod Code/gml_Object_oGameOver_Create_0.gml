@@ -54,14 +54,14 @@ if (global.Night == "Endless")
     if (BoozeBlocked)
         global.EndlessInventory.BarrierBooze = -1;
     
-    if (guard_ability(UnknownEnum.Value_11) || LostChallenge == UnknownEnum.Value_5)
+    if (guard_ability(UnknownEnum.Value_11) || LostChallenge == UnknownEnum.Value_5 || global.GuardParameters.perma_death)
         BoozeBlocked = false;
     
     if (!BoozeBlocked)
     {
         var Repeats = 1 - BoozeBlocked;
         
-        if (guard_ability(UnknownEnum.Value_11) || LostChallenge == UnknownEnum.Value_5)
+        if (guard_ability(UnknownEnum.Value_11) || LostChallenge == UnknownEnum.Value_5 || global.GuardParameters.perma_death)
             Repeats = lives_left();
         
         repeat (Repeats)

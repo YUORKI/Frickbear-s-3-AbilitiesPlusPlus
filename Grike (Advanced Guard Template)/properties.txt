@@ -37,7 +37,11 @@
 	"fld_parameters":
 	{
 		//"description":               "Remove the // for this parameter to work",
+
 		"lives_amount": 	     3,
+		"perma_death":	     	     false,
+		"perma_unblockable":	     false,
+
 		"animatronics":              [ 16 ],
 		"unkillable_animatronics":   [ ],
 		"unblockable_animatronics":  [ ],
