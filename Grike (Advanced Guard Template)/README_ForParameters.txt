@@ -28,7 +28,7 @@
 	The consumables you start out with. These will remain in your inventory even if you switch to another guard.
 
 "start_night_item": 
-	The items you receive at the start of each night. It's recommended that your inventory can at the very least hold 4 items at a time to be able to use item 10. 
+	The items you receive at the start of each night. It's recommended that your inventory can at the very least hold 4 items at a time to be able to use item 9. 
 
 "perma_challenge":
 	Applies a permanent Eleanor challenge. This can stack with other Eleanor challenges gotten ingame.
@@ -415,10 +415,9 @@ STARTING ITEMS:
  4. Beartrap
  5. Laser Doors
  6. King's Prize
- 7. Mimic Ball
- 8. AR Mask
- 9. Rewind Clock
-10. Fredbear's Hearts
+ 7. AR Mask
+ 8. Rewind Clock
+ 9. Fredbear's Hearts
 
 TOOLS:
 
