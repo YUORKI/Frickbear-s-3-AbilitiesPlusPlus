@@ -777,7 +777,7 @@ function block_tokens(arg0 = 1, arg1 = 0)
         if (guard_ability(UnknownEnum.Value_30) && arg1 == 0)
             oCamera.BlockedAnimatronicsAmount += arg0;
         
-        if (guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29))
+        if (guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29) || global.GuardParameters.string_mechanic || global.GuardParameters.panic_animatronic)
             global.Temperature += 4;
         
         if (has_upgrade(UnknownEnum.Value_35))

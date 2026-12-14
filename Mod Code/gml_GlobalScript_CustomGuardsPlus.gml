@@ -462,6 +462,9 @@ function set_guard_parameters(arg0 = global.Guard)
         point_goal_base: set_point_goal_base(arg0),
         point_goal_nightly: set_point_goal_nightly(arg0),
         randomize_minigames: (arg0 == UnknownEnum.Value_19) ? true : false,
+        string_mechanic: false,
+        panic_animatronic: false,
+        temperature_tools: [],
         show_parameters: true,
         description: get_guard_true_description(arg0)
     };
@@ -700,7 +703,7 @@ function set_guard_parameters(arg0 = global.Guard)
         {
             var list = struct.disabled_tools;
             names = [];
-            tools = ["Fan", "Flashlight", "Left Door", "Right Door", "Doors", "Monitor", "Mask"]
+            tools = ["Fan", "Flashlight", "Left Door", "Right Door", "Doors", "Monitor", "Mask", "Blinds"]
             
             for (var i = 0; i < array_length(list); i++)
                 array_push(names, tools[list[i]]);
@@ -780,6 +783,24 @@ function set_guard_parameters(arg0 = global.Guard)
         
         if (!global.GuardParameters.consumables_purchasable)
             array_push(global.GuardParameters.disabled_shops, UnknownEnum.Value_2);
+
+        if (returnVal.string_mechanic != backup.string_mechanic)
+            add_description_line("Has String's Mechanics.");
+
+        if (returnVal.panic_animatronic != backup.panic_animatronic)
+            add_description_line("Dealing with animatronics increases your temperature.");
+
+        if (!array_compare(returnVal.temperature_tools, backup.temperature_tools))
+        {
+            var list = struct.temperature_tools;
+            names = [];
+            tools = ["why", "Flashlight", "Open Left Door", "Open Right Door", "Open Doors", "Monitor", "Mask", "Blinds"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, tools[list[i]]);
+
+            add_description_line(string("These tools will lower the temperature: {0}", and_string(names)));
+        }
     }
 }
 

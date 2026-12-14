@@ -96,6 +96,10 @@
 		"point_goal_nightly":        0,
 		"randomize_minigames":	     false,
 
+		"string_mechanic":	     false,
+		"panic_animatronic":	     false,
+		"temperature_tools":	     [ ],
+
 		"show_parameters": 	     true,
 	}
 }

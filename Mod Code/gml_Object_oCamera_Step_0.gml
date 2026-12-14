@@ -46,6 +46,13 @@ if (Freeze == 0)
             }
         }
     }
+
+    if (!global.Doors[0] && (array_contains(global.GuardParameters.temperature_tools, 2) || array_contains(global.GuardParameters.temperature_tools, 4)))
+        global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
+    
+    if (!global.Doors[1] && (array_contains(global.GuardParameters.temperature_tools, 3) || array_contains(global.GuardParameters.temperature_tools, 4)))
+        global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
+    
     
     if (input_check_pressed(UnknownEnum.Value_6) && !global.MaskDown && !(array_contains(global.GuardParameters.disabled_tools, 5)))
     {
@@ -73,6 +80,9 @@ if (Freeze == 0)
             error();
         }
     }
+
+    if (global.PanelUp && array_contains(global.GuardParameters.temperature_tools, 5))
+        global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
     
     if (!global.CamUp)
     {
@@ -80,7 +90,7 @@ if (Freeze == 0)
         global.Cam = global.SavedCam;
     }
     
-    if (input_check_pressed(UnknownEnum.Value_11) && BossMode != UnknownEnum.Value_1 && !(guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29) || array_contains(global.GuardParameters.disabled_tools, 0)))
+    if (input_check_pressed(UnknownEnum.Value_11) && BossMode != UnknownEnum.Value_1 && !(guard_ability(UnknownEnum.Value_18) || global.GuardParameters.string_mechanic || guard_ability(UnknownEnum.Value_29) || array_contains(global.GuardParameters.disabled_tools, 0)))
     {
         if (global.Tools.Fan == 0)
         {
@@ -98,9 +108,9 @@ if (Freeze == 0)
     
     if (!global.Fan)
         audio_stop_sound(sfxFan);
-    
-    if (guard_ability(UnknownEnum.Value_29) && global.MaskDown)
-        global.Temperature -= ((oCamera.FanSpeed * 4) / 60);
+
+    if ((guard_ability(UnknownEnum.Value_29) || array_contains(global.GuardParameters.temperature_tools, 6)) && global.MaskDown)
+        global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
 
     if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp || array_contains(global.GuardParameters.disabled_tools, 6)))
     {
@@ -132,6 +142,9 @@ if (Freeze == 0)
     }
     
     global.Flashlight = input_check(UnknownEnum.Value_10) && global.Tools.Flashlight == 0 && !HandheldUp && !(array_contains(global.GuardParameters.disabled_tools, 1));
+
+    if (global.Flashlight && array_contains(global.GuardParameters.temperature_tools, 1))
+        global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
     
     if (input_check_pressed(UnknownEnum.Value_10) && !HandheldUp)
     {
@@ -231,7 +244,7 @@ if (global.Fan)
 }
 else if (BossMode != UnknownEnum.Value_1)
 {
-    if (guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29))
+    if (guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29) || global.GuardParameters.string_mechanic)
         global.Temperature += ((TemperatureRate * 0.4) / 60);
     else
         global.Temperature += (TemperatureRate / 60);

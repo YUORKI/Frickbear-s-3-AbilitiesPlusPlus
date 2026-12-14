@@ -138,6 +138,15 @@
 "randomize_minigames":
 	Determines if your set of minigames is set or randomized (like Sally) each round. If set to false, all minigames will be set even if using Sally's ability.
 
+"string_mechanic":
+	Enables Strings' ability.
+
+"panic_animatronic":
+	If set to true, blocking animatronics will raise your temperature.
+
+"temperature_tools":
+	Determines if certain items will lower your temperature if you use them.
+
 "show_parameters": 	     
 	Shows all the changed parameters on the select menu. Disable it if you want to have a cleaner description, so you can add a custom one for the ability your guard has.
 
@@ -427,7 +436,8 @@ TOOLS:
  3. Right Door
  4. Doors
  5. Monitor
- 6. Mask 
+ 6. Mask
+ 7. Blinds 
 
 CHALLENGES:
 
