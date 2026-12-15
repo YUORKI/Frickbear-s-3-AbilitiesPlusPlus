@@ -415,8 +415,6 @@ function set_guard_parameters(arg0 = global.Guard)
     var backup = 
     {
         lives_amount: 3,
-        perma_death: false,
-        perma_unblockable: false,
         animatronics: [UnknownEnum.Value_16],
         unkillable_animatronics: [],
         unblockable_animatronics: [],
@@ -425,8 +423,10 @@ function set_guard_parameters(arg0 = global.Guard)
         minigames: [UnknownEnum.Value_1, UnknownEnum.Value_2, UnknownEnum.Value_8],
         consumables: [],
         start_night_item: [],
-        perma_challenge: -1,
         extra_money: 0,
+        perma_challenge: -1,
+        perma_death: false,
+        perma_unblockable: false,
         boosted_animatronics: [],
         boosted_shops: [],
         disabled_shops: [],
