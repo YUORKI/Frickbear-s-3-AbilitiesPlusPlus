@@ -241,10 +241,10 @@ ANIMATRONICS:
 84. Reagent
 85. IgnitedFreddy
 86. SpringBonnie
-87.DJ Music Man
-88.Ralph
-89.Foxy.EXE
-90.Endoplush
+87. DJ Music Man
+88. Ralph
+89. Foxy.EXE
+90. Endoplush
 
 
 GUARD ABILITIES:

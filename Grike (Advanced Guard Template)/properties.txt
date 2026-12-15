@@ -39,8 +39,6 @@
 		//"description":               "Remove the // for this parameter to work",
 
 		"lives_amount": 	     3,
-		"perma_death":	     	     false,
-		"perma_unblockable":	     false,
 
 		"animatronics":              [ 16 ],
 		"unkillable_animatronics":   [ ],
@@ -50,8 +48,11 @@
 		"minigames":                 [ 1 , 2 , 8 ],
 		"consumables":               [ ],
 		"start_night_item": 	     [ ],
-		"perma_challenge":           -1,
 		"extra_money":               0,
+
+		"perma_challenge":           -1,
+		"perma_death":	     	     false,
+		"perma_unblockable":	     false,
 		
 		"boosted_animatronics":      [ ],
 		"boosted_shops":             [ ],
