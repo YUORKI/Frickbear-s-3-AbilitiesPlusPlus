@@ -475,6 +475,7 @@ function set_guard_parameters(arg0 = global.Guard)
         temperature_tools: [],
         cassie_mechanic: false,
         energy_tools: [],
+        mary_mechanic: false,
         show_parameters: true,
         description: get_guard_true_description(arg0)
     };
@@ -823,6 +824,9 @@ function set_guard_parameters(arg0 = global.Guard)
 
         if (returnVal.cassie_mechanic != backup.cassie_mechanic)
             add_description_line("Has Cassie's Mechanics.");
+
+        if (returnVal.mary_mechanic != backup.mary_mechanic)
+            add_description_line("Has Mary's Mechanics.");
 
         if (returnVal.panic_animatronic != backup.panic_animatronic)
             add_description_line("Dealing with animatronics increases your temperature.");

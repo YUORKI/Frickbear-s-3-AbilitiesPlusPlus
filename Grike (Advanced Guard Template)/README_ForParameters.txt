@@ -145,7 +145,7 @@
 	The rate at which your temperature increases during nights.
 
 "time_rate":
-	The rate at which time passes during nights.
+	The rate at which time passes during nights. (Mary's ability isn't affected by it)
 
 "aggro_multiplier":
 	A multiplier applied to the AI levels of animatronics. Cannot set active characters' AI levels any lower than 1 or any higher than 20.
@@ -172,7 +172,10 @@
 	Enables Strings' ability.
 
 "cassie_mechanic":
-	Enables Cassie' ability.
+	Enables Cassie's ability.
+
+"mary_mechanic":
+	Enables Mary's ability.
 
 "panic_animatronic":
 	If set to true, blocking animatronics will raise your temperature.

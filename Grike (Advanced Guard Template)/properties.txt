@@ -110,7 +110,8 @@
 		"panic_animatronic":	     false,
 		"temperature_tools":	     [ ],		
 		"cassie_mechanic":	     false,
-		"energy_tools":	     	     [ ],
+		"energy_tools":	     	     [ ],		
+		"mary_mechanic":	     false,
 
 		"show_parameters": 	     true,
 	}

@@ -318,7 +318,7 @@ if (BossMode != UnknownEnum.Value_2 && BossMode != UnknownEnum.Value_1)
         }
     }
     
-    if (guard_ability(UnknownEnum.Value_17) && !FredbearMode)
+    if ((guard_ability(UnknownEnum.Value_17) || global.GuardParameters.mary_mechanic) && !FredbearMode)
     {
         if (global.CamUp)
         {
