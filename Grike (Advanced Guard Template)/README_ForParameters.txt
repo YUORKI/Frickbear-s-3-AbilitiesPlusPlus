@@ -96,6 +96,9 @@
 "blacklist_endo":
 	The items you want to disable from Mendo's shop.
 
+"disabled_endo":
+	If set to True, Mendo's Shop will be disabled for the entire run
+
 "starting_power":
 	The amount of power you start with each night.
 
