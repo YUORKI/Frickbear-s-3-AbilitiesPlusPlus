@@ -473,6 +473,8 @@ function set_guard_parameters(arg0 = global.Guard)
         string_mechanic: false,
         panic_animatronic: false,
         temperature_tools: [],
+        cassie_mechanic: false,
+        energy_tools: [],
         show_parameters: true,
         description: get_guard_true_description(arg0)
     };
@@ -819,6 +821,9 @@ function set_guard_parameters(arg0 = global.Guard)
         if (returnVal.string_mechanic != backup.string_mechanic)
             add_description_line("Has String's Mechanics.");
 
+        if (returnVal.cassie_mechanic != backup.cassie_mechanic)
+            add_description_line("Has Cassie's Mechanics.");
+
         if (returnVal.panic_animatronic != backup.panic_animatronic)
             add_description_line("Dealing with animatronics increases your temperature.");
 
@@ -832,6 +837,18 @@ function set_guard_parameters(arg0 = global.Guard)
                 array_push(names, tools[list[i]]);
 
             add_description_line(string("These tools will lower the temperature: {0}", and_string(names)));
+        }
+
+        if (!array_compare(returnVal.energy_tools, backup.energy_tools))
+        {
+            var list = struct.energy_tools;
+            names = [];
+            tools = ["Fan", "Flashlight", "Open Left Door", "Open Right Door", "Open Doors", "Monitor", "Mask", "Blinds"]
+            
+            for (var i = 0; i < array_length(list); i++)
+                array_push(names, tools[list[i]]);
+
+            add_description_line(string("These tools will recover your energy like Cassie's Ability: {0}", and_string(names)));
         }
     }
 }

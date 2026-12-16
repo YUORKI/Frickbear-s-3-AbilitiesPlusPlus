@@ -52,6 +52,12 @@ if (Freeze == 0)
     
     if (!global.Doors[1] && (array_contains(global.GuardParameters.temperature_tools, 3) || array_contains(global.GuardParameters.temperature_tools, 4)))
         global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
+
+    if (!global.Doors[0] && (array_contains(global.GuardParameters.energy_tools, 2) || array_contains(global.GuardParameters.energy_tools, 4)))
+        global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
+    
+    if (!global.Doors[1] && (array_contains(global.GuardParameters.energy_tools, 3) || array_contains(global.GuardParameters.energy_tools, 4)))
+        global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
     
     
     if (input_check_pressed(UnknownEnum.Value_6) && !global.MaskDown && !(array_contains(global.GuardParameters.disabled_tools, 5)))
@@ -83,6 +89,9 @@ if (Freeze == 0)
 
     if (global.PanelUp && array_contains(global.GuardParameters.temperature_tools, 5))
         global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
+
+    if (global.PanelUp && array_contains(global.GuardParameters.energy_tools, 5))
+        global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
     
     if (!global.CamUp)
     {
@@ -145,6 +154,9 @@ if (Freeze == 0)
 
     if (global.Flashlight && array_contains(global.GuardParameters.temperature_tools, 1))
         global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
+
+    if (global.Flashlight && array_contains(global.GuardParameters.energy_tools, 1))
+        global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
     
     if (input_check_pressed(UnknownEnum.Value_10) && !HandheldUp)
     {
@@ -175,6 +187,23 @@ if (global.Power <= 0)
 
 Usage = global.CamUp + global.Doors[0] + global.Doors[1] + global.Flashlight + global.Fan;
 
+if (array_contains(global.GuardParameters.energy_usage_tools, 0))
+    Usage -= global.Fan;  
+
+if (array_contains(global.GuardParameters.energy_usage_tools, 1))
+    Usage -= global.Flashlight;
+
+if (array_contains(global.GuardParameters.energy_usage_tools, 2) || array_contains(global.GuardParameters.energy_usage_tools, 4))
+    Usage -= global.Doors[0];
+
+if (array_contains(global.GuardParameters.energy_usage_tools, 3) || array_contains(global.GuardParameters.energy_usage_tools, 4))
+    Usage -= global.Doors[1];    
+
+if (array_contains(global.GuardParameters.energy_usage_tools, 5))
+    Usage -= global.CamUp;
+
+for (u = 0; u < 7; u++)
+
 if (instance_exists(oLaserDoor))
     Usage -= (global.Doors[0] + global.Doors[1]);
 
@@ -192,10 +221,11 @@ if (InfinitePowerCutoffTime <= 0)
             audio_stop_sound(sfxHudsonWarning);
     }
     
-    if (guard_ability(UnknownEnum.Value_15) && global.Power > 0 && !instance_exists(oVanniMask))
+    if ((guard_ability(UnknownEnum.Value_15) || global.GuardParameters.cassie_mechanic || array_contains(global.GuardParameters.energy_tools, 6)) && global.Power > 0 && !instance_exists(oVanniMask))
     {
-        DrainRate = lerp(3, 1, 0.25);
-        InterpretedUsage *= 5;
+        if (!array_contains(global.GuardParameters.energy_tools, 6))
+            DrainRate = lerp(3, 1, 0.25);
+            InterpretedUsage *= 5;
         
         if (global.MaskDown && Usage <= 2)
             global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
@@ -206,21 +236,6 @@ if (InfinitePowerCutoffTime <= 0)
         InterpretedUsage -= global.CamUp;
         InterpretedUsage *= 2;
     }
-
-    if (array_contains(global.GuardParameters.energy_usage_tools, 0))
-        InterpretedUsage -= global.Fan;  
-
-    if (array_contains(global.GuardParameters.energy_usage_tools, 1))
-        InterpretedUsage -= global.Flashlight;
-
-    if (array_contains(global.GuardParameters.energy_usage_tools, 2) || array_contains(global.GuardParameters.energy_usage_tools, 4))
-        InterpretedUsage -= global.Doors[0];
-
-    if (array_contains(global.GuardParameters.energy_usage_tools, 3) || array_contains(global.GuardParameters.energy_usage_tools, 4))
-        InterpretedUsage -= global.Doors[1];    
-
-    if (array_contains(global.GuardParameters.energy_usage_tools, 5))
-        InterpretedUsage -= global.CamUp;
     
     drain_power((DrainRate * InterpretedUsage * global.GuardParameters.power_rate) / 180);
     
@@ -242,6 +257,10 @@ if (global.Fan)
 {
     global.Temperature -= ((FanSpeed * 2) / 60);
 }
+
+if (global.Fan && array_contains(global.GuardParameters.energy_tools, 0))
+    global.Power += min((10 * (2 - Usage)) / 60, max(0, MaxPower - global.Power));
+
 else if (BossMode != UnknownEnum.Value_1)
 {
     if (guard_ability(UnknownEnum.Value_18) || guard_ability(UnknownEnum.Value_29) || global.GuardParameters.string_mechanic)

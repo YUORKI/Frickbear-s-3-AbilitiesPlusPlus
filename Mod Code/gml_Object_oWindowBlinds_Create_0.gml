@@ -5,3 +5,4 @@ Open = false;
 FullyClosed = true;
 DrawDepth = 999;
 ForcedOpen = false;
+MaxPower = global.Power;

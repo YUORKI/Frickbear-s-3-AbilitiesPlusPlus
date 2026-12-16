@@ -108,7 +108,9 @@
 
 		"string_mechanic":	     false,
 		"panic_animatronic":	     false,
-		"temperature_tools":	     [ ],
+		"temperature_tools":	     [ ],		
+		"cassie_mechanic":	     false,
+		"energy_tools":	     	     [ ],
 
 		"show_parameters": 	     true,
 	}

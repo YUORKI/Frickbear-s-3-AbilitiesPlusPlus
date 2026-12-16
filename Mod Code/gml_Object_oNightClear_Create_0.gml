@@ -8,7 +8,7 @@ Bonus_Power *= global.GuardParameters.power_bonus_multiplier;
 Bonus_Tokens *= global.GuardParameters.token_bonus_multiplier;
 Bonus_Power /= lerp(1, global.NightSpeedup, 0.5);
 
-if (guard_ability(UnknownEnum.Value_15))
+if (guard_ability(UnknownEnum.Value_15) || global.GuardParameters.cassie_mechanic)
     Bonus_Power *= 0.25;
 
 if (!(guard_ability(UnknownEnum.Value_6) || guard_ability(UnknownEnum.Value_12)))

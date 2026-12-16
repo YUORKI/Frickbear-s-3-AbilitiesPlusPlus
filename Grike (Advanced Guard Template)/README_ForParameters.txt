@@ -171,11 +171,17 @@
 "string_mechanic":
 	Enables Strings' ability.
 
+"cassie_mechanic":
+	Enables Cassie' ability.
+
 "panic_animatronic":
 	If set to true, blocking animatronics will raise your temperature.
 
 "temperature_tools":
 	Determines if certain items will lower your temperature if you use them.
+
+"energy_tools":
+	Determines if certain items will refilled your power if you use them. Works similar to Cassie's Mask Mechanic
 
 "show_parameters": 	     
 	Shows all the changed parameters on the select menu. Disable it if you want to have a cleaner description, so you can add a custom one for the ability your guard has.
