@@ -1219,7 +1219,7 @@ function get_heal_price(arg0 = 1)
 
 function kill_mendo()
 {
-    return eleanor_challenge_active(UnknownEnum.Value_0) || (global.BossPhase == 5 && oCamera.BossMode == UnknownEnum.Value_2) || oCamera.BossMode == UnknownEnum.Value_3;
+    return eleanor_challenge_active(UnknownEnum.Value_0) || global.GuardParameters.disabled_endo || (global.BossPhase == 5 && oCamera.BossMode == UnknownEnum.Value_2) || oCamera.BossMode == UnknownEnum.Value_3;
 }
 
 function set_relative_depth(arg0)

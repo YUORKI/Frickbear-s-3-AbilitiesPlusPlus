@@ -227,7 +227,7 @@ if (array_contains(global.GuardParameters.blacklist_endo, 9))
 if (array_contains(global.GuardParameters.blacklist_endo, 10))
     delete_shop_item("Rewind Clock");
 
-if (eleanor_challenge_active(UnknownEnum.Value_0))
+if (eleanor_challenge_active(UnknownEnum.Value_0) || global.GuardParameters.disabled_endo)
     delete_shop_item_all();
 
 if (numbered_night() && !global.ShuffleMode)

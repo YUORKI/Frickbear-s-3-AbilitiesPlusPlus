@@ -264,7 +264,7 @@ WindowOffsetSpeed = 0;
 if (!PhonyMode)
     spawn_consumables("Selection");
 
-Anonymize = eleanor_challenge_active(UnknownEnum.Value_6);
+Anonymize = eleanor_challenge_active(UnknownEnum.Value_6) || global.GuardParameters.perma_obscured;
 PhonyAnonymize = PhonyMode;
 BGFade = 1;
 

@@ -33,6 +33,33 @@
 "perma_challenge":
 	Applies a permanent Eleanor challenge. This can stack with other Eleanor challenges gotten ingame.
 
+"perma_death":
+	If set to True, any jumpscare will immediately end your run.
+
+"perma_unblockable":
+	If set to True, all jumpscares cannot be blocked.
+
+"perma_darkness":
+	If set to True, the entire run will be in complete darkness.
+
+"perma_obscured":
+	If set to True, animatronics will be obscured when they are selected.
+
+"perma_retro":
+	If set to True, "Find Player 2" will be active for the entire run.
+
+"perma_upsidedown":
+	If set to True, the screen will be upside-down for the entire run
+
+"perma_flooded":
+	If set to True, the office will be underwater for the entire run
+
+"perma_debt":
+	If set to True, you will start the every round in token debt.
+
+"debt_amount"
+	Changes the amount of debt you have when Eleanor's debt challenge / perma_debt is active, only round and positive numbers. 
+
 "extra_money":
 	The amount of extra money on top of the base $30 (or $50 in party mode) you start out with. Can be negative.
 

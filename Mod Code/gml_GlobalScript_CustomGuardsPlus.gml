@@ -427,6 +427,13 @@ function set_guard_parameters(arg0 = global.Guard)
         perma_challenge: -1,
         perma_death: false,
         perma_unblockable: false,
+        perma_darkness: false,
+        perma_obscured:	false,
+		perma_retro: false,	
+		perma_upsidedown: false,
+        perma_flooded: false,
+        perma_debt: false,
+        debt_amount: 15,
         boosted_animatronics: [],
         boosted_shops: [],
         disabled_shops: [],
@@ -438,6 +445,7 @@ function set_guard_parameters(arg0 = global.Guard)
         consumables_purchasable: true,
         blacklist_consumables: [],
         blacklist_endo: [],
+        disabled_endo: false,
         starting_power: 100,
         starting_tokens: 0,
         starting_hour: 3,
@@ -499,7 +507,7 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line("Any jumpscare will immediately end your run.");
 
         if (returnVal.perma_unblockable != backup.perma_unblockable)
-            add_description_line("Any jumpscare cannot be blocked");
+            add_description_line("Any jumpscare cannot be blocked.");
         
         if (!array_compare(returnVal.animatronics, backup.animatronics))
         {
@@ -592,6 +600,30 @@ function set_guard_parameters(arg0 = global.Guard)
         
         if (returnVal.perma_challenge != backup.perma_challenge)
             add_description_line(get_eleanor_challenges(returnVal.perma_challenge, 10).Desc);
+
+        if (returnVal.perma_darkness != backup.perma_darkness)
+            add_description_line("The entire run will be in complete darkness.");
+        
+        if (returnVal.perma_obscured != backup.perma_obscured)
+            add_description_line("The identities of animatronics will be obscured when making selections.");
+
+        if (returnVal.perma_retro != backup.perma_retro)
+            add_description_line("Things will get a little retro. forever.");
+
+        if (returnVal.perma_upsidedown != backup.perma_upsidedown)
+            add_description_line("The screen will be upside-down for the entire run");
+
+        if (returnVal.perma_flooded != backup.perma_flooded)
+            add_description_line("The office will be underwater for the entire run");
+
+        if (returnVal.perma_debt != backup.perma_debt)
+            add_description_line("You will start the every round in token debt. Pay it off before 6 AM.");
+
+        if (returnVal.debt_amount != backup.debt_amount)
+            add_description_line(string("Felix's token debt is around -{0} tokens.", returnVal.debt_amount));
+    
+        if (returnVal.disabled_endo != backup.disabled_endo)
+            add_description_line("Mendo's shop is disabled");
         
         if (returnVal.extra_money != backup.extra_money)
             add_description_line("Start with an extra $" + string_format(returnVal.extra_money, 1, 2) + ".");

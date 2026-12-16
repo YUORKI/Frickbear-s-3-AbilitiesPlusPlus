@@ -344,7 +344,7 @@ if (eleanor_challenge_active(UnknownEnum.Value_9))
 if (eleanor_challenge_active(UnknownEnum.Value_11))
     instance_create_layer(-99, -99, "Room", oRandomAnimatronicSummoner);
 
-WetMode = eleanor_challenge_active(UnknownEnum.Value_13);
+WetMode = eleanor_challenge_active(UnknownEnum.Value_13) || global.GuardParameters.perma_flooded;
 
 function get_time()
 {
@@ -506,10 +506,10 @@ LockdownTime = speedup_seconds(has_upgrade(UnknownEnum.Value_59) ? 60 : (has_upg
 if (eleanor_challenge_active(UnknownEnum.Value_2))
     global.Power -= 25;
 
-if (eleanor_challenge_active(UnknownEnum.Value_1))
-    global.Tokens -= 15;
+if (eleanor_challenge_active(UnknownEnum.Value_1) || global.GuardParameters.perma_debt)
+    global.Tokens -= round(global.GuardParameters.debt_amount);
 
-if (eleanor_challenge_active(UnknownEnum.Value_4))
+if (eleanor_challenge_active(UnknownEnum.Value_4) || global.GuardParameters.perma_darkness)
 {
     global.BaseBrightness = 1;
     global.Brightness = 1;
@@ -523,7 +523,7 @@ if (BossMode == UnknownEnum.Value_0 || BossMode == UnknownEnum.Value_3)
 Muffler = audio_effect_create(AudioEffectType.LPF2);
 Muffler.cutoff = 600;
 
-if (eleanor_challenge_active(UnknownEnum.Value_8))
+if (eleanor_challenge_active(UnknownEnum.Value_8) || global.GuardParameters.perma_retro)
 {
     var Bitcrusher = audio_effect_create(AudioEffectType.Bitcrusher);
     Bitcrusher.factor = 8;
@@ -740,7 +740,7 @@ TVSurf = -1;
 ScreenAngle = 0;
 ScreenAngleSpeed = 0;
 WaveTimer = shader_get_uniform(shWavy, "time");
-UpsideDown = eleanor_challenge_active(UnknownEnum.Value_15) * 180;
+UpsideDown = (eleanor_challenge_active(UnknownEnum.Value_15) || global.GuardParameters.perma_upsidedown) * 180;
 
 if (UpsideDown)
 {

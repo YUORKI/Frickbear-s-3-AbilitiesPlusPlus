@@ -43,7 +43,7 @@ function draw_eleanored_screen()
 {
     if (surface_exists(global.UISurface))
     {
-        if (eleanor_challenge_active(UnknownEnum.Value_8))
+        if (eleanor_challenge_active(UnknownEnum.Value_8) || global.GuardParameters.perma_retro)
         {
             RFX_init(1, sprite_get_texture(spr_DitherPattern, 0), 100);
             RFX_set_palswap(sprite_get_texture(RFXpalettes_spr, 12));

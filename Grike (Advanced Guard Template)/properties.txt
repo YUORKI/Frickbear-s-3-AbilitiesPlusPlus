@@ -53,7 +53,15 @@
 		"perma_challenge":           -1,
 		"perma_death":	     	     false,
 		"perma_unblockable":	     false,
-		
+		"perma_darkness":	     false,
+		"perma_obscured":	     false,
+		"perma_retro":	     	     false,	
+		"perma_upsidedown":	     false,		
+		"perma_flooded":	     false,		
+		"perma_debt":	     	     false,
+
+		"debt_amount":		     15,		
+
 		"boosted_animatronics":      [ ],
 		"boosted_shops":             [ ],
 		"disabled_shops":            [ ],
@@ -66,6 +74,7 @@
 		"consumables_purchasable":   true,
 		"blacklist_consumables":     [ ],
 		"blacklist_endo":	     [ ],
+		"disabled_endo":	     false,
 
 		"starting_power":            100,
 		"starting_tokens":           0,
