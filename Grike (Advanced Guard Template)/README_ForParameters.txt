@@ -177,6 +177,9 @@
 "mary_mechanic":
 	Enables Mary's ability.
 
+"eliz_mechanic":
+	Enables Elizabeth's ability.
+
 "obscure_cameras":
 	Obscure your cameras similar to Billy McDudesman's ability.
 

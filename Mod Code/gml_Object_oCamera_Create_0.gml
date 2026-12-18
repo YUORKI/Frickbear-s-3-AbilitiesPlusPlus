@@ -145,7 +145,7 @@ else if (global.Night == "Endless")
     
     SongID = PossibleSongs[(global.EndlessRound - 1) % array_length(PossibleSongs)];
     
-    if (any_challenge_active() && !guard_ability(UnknownEnum.Value_14))
+    if (any_challenge_active() && !(guard_ability(UnknownEnum.Value_14) || global.GuardParameters.eliz_mechanic))
         SongID = musNightEleanor;
 }
 else

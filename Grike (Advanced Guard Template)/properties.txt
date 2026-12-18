@@ -111,7 +111,8 @@
 		"temperature_tools":	     [ ],		
 		"cassie_mechanic":	     false,
 		"energy_tools":	     	     [ ],		
-		"mary_mechanic":	     false,
+		"mary_mechanic":	     false,		
+		"eliz_mechanic":	     false,
 		"obscure_cameras":	     false,
 
 		"show_parameters": 	     true,

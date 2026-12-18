@@ -120,7 +120,7 @@ var PossibleShops = [
 }, 
 {
     ShopID: UnknownEnum.Value_8,
-    Likelihood: irandom_range(-3, 3) + (CashBonus * -2) + ((global.EndlessRound >= 7 && global.EndlessRound < 11) * -99) + ((lives_left() < 3 && !global.NuzlockeMode) * -2) + ((any_challenge_active() || guard_ability(UnknownEnum.Value_14)) * -99) + ((guard_ability(UnknownEnum.Value_3) && (global.EndlessRound % 2) == 1) * 25)
+    Likelihood: irandom_range(-3, 3) + (CashBonus * -2) + ((global.EndlessRound >= 7 && global.EndlessRound < 11) * -99) + ((lives_left() < 3 && !global.NuzlockeMode) * -2) + ((any_challenge_active() || guard_ability(UnknownEnum.Value_14) || global.GuardParameters.eliz_mechanic) * -99) + ((guard_ability(UnknownEnum.Value_3) && (global.EndlessRound % 2) == 1) * 25)
 }, 
 {
     ShopID: UnknownEnum.Value_12,

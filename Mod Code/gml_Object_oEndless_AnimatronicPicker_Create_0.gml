@@ -3,7 +3,7 @@ random_set_seed(global.Seed + global.EndlessRound);
 RandomSeed = random_get_seed();
 UltraPickerChar = [];
 
-if (!any_challenge_active() && guard_ability(UnknownEnum.Value_14))
+if (!any_challenge_active() && (guard_ability(UnknownEnum.Value_14) || global.GuardParameters.eliz_mechanic))
 {
     show_debug_message("Elizabeth Mode Activated");
     GuardSprite = undefined;
