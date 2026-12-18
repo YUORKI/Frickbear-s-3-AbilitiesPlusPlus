@@ -112,6 +112,7 @@
 		"cassie_mechanic":	     false,
 		"energy_tools":	     	     [ ],		
 		"mary_mechanic":	     false,
+		"obscure_cameras":	     false,
 
 		"show_parameters": 	     true,
 	}

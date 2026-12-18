@@ -12,7 +12,7 @@ for (var i = 0; i <= 1; i++)
     if (global.ColorMode == 0 && global.Brightness < 0.99)
         CamFlashAlpha *= 0.5;
     
-    if (global.CamUp && guard_ability(UnknownEnum.Value_9))
+    if (global.CamUp && (guard_ability(UnknownEnum.Value_9) || global.GuardParameters.obscure_cameras))
         CamFlashAlpha = 1;
     
     if (global.CamUp)
