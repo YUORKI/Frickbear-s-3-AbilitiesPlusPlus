@@ -128,6 +128,18 @@
         	"distortion_price": 	     35,
         	"pickles_price": 	     300,
 
+        	"prize_amount": 	     5,
+        	"rewind_amount": 	     2,
+        	"battery_amount": 	     3,
+        	"snowcone_amount": 	     2,
+        	"g_cupcake_amount": 	     2,
+        	"ar_mask_amount": 	     2,
+        	"laserdoor_amount": 	     2,
+    	    	"beartrap_amount": 	     1,
+        	"deathcoin_amount": 	     1,
+        	"distortion_amount": 	     2,
+        	"pickles_amount": 	     1,
+
 		"show_parameters": 	     true,
 	}
 }

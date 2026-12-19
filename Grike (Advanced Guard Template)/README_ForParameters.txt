@@ -195,8 +195,11 @@
 "show_parameters": 	     
 	Shows all the changed parameters on the select menu. Disable it if you want to have a cleaner description, so you can add a custom one for the ability your guard has.
 
-"mimic_ball_price"/"prize_price"/"rewind_price":/"battery_price"/"snowcone_price"/"g_cupcake_price"/"ar_mask_price"/"laserdoor_price"/"beartrap_price"/"deathcoin_price"/"distortion_price"/"pickles_price":
-	Changes the price of the item in Mendo's Shop, cannot go lower than 0.
+"X_price" (mimic_ball, prize, rewind, battery, snowcone, g_cupcake, ar_mask, laserdoor, beartrap, deathcoin, distortion, pickles):
+	Changes the price of x item in Mendo's Shop, cannot go lower than 0.
+
+"X_amount" (prize, rewind, battery, snowcone, g_cupcake, ar_mask, laserdoor, beartrap, deathcoin, distortion, pickles):
+	Changes the amount of x item in Mendo's Shop, cannot go lower than 1.
 
 ---- IDs (NOTE: This category contains the names of EVERY animatronic and guard in the name. Don't read any further if you wanna avoid spoilers!) ----
 

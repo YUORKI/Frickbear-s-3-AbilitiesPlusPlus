@@ -490,6 +490,17 @@ function set_guard_parameters(arg0 = global.Guard)
         deathcoin_price: 30,
         distortion_price: 35,
         pickles_price: 300,
+        prize_amount: 5,
+        rewind_amount: 2,
+        battery_amount: 3,
+        snowcone_amount: 2,
+        g_cupcake_amount: 2,
+        ar_mask_amount: 2,
+        laserdoor_amount: 2,
+        beartrap_amount: 1,
+        deathcoin_amount: 1,
+        distortion_amount: 2,
+        pickles_amount: 1,
         show_parameters: true,
         description: get_guard_true_description(arg0)
     };
@@ -764,6 +775,39 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("Pickles base price change to {0} Tokens.", returnVal.pickles_price));
         else if (returnVal.pickles_price < 300)
             add_description_line("Nice Try");
+
+        if (returnVal.prize_amount != backup.prize_amount && returnVal.prize_amount > 0)
+            add_description_line(string("You start with {0} King's Prize(s) per night.", returnVal.prize_amount));
+
+        if (returnVal.rewind_amount != backup.rewind_amount && returnVal.rewind_amount > 0)
+            add_description_line(string("You start with {0} Rewind Clock(s) per night.", returnVal.rewind_amount));
+
+        if (returnVal.battery_amount != backup.battery_amount && returnVal.battery_amount > 0)
+            add_description_line(string("You start with {0} Battery Pack(s) per night.", returnVal.battery_amount));
+
+        if (returnVal.snowcone_amount != backup.snowcone_amount && returnVal.snowcone_amount > 0)
+            add_description_line(string("You start with {0} Snowcone(s) per night.", returnVal.snowcone_amount));
+
+        if (returnVal.g_cupcake_amount != backup.g_cupcake_amount && returnVal.g_cupcake_amount > 0)
+            add_description_line(string("You start with {0} Golden Cupcake(s) per night.", returnVal.g_cupcake_amount));
+
+        if (returnVal.ar_mask_amount != backup.ar_mask_amount && returnVal.ar_mask_amount > 0)
+            add_description_line(string("You start with {0} AR Mask(s) per night.", returnVal.ar_mask_amount));
+
+        if (returnVal.laserdoor_amount != backup.laserdoor_amount && returnVal.laserdoor_amount > 0)
+            add_description_line(string("You start with {0} Laser Doors per night.", returnVal.laserdoor_amount));
+
+        if (returnVal.beartrap_amount != backup.beartrap_amount && returnVal.beartrap_amount > 0)
+            add_description_line(string("You start with {0} Beartrap(s) per night.", returnVal.beartrap_amount));
+
+        if (returnVal.deathcoin_amount != backup.deathcoin_amount && returnVal.deathcoin_amount > 0)
+            add_description_line(string("You start with {0} Death Coin(s) per night.", returnVal.deathcoin_amount));
+
+        if (returnVal.distortion_amount != backup.distortion_amount && returnVal.distortion_amount > 0)
+            add_description_line(string("You start with {0} Distortion Clock(s) per night.", returnVal.distortion_amount));
+        
+        if (returnVal.pickles_amount > 1)
+            add_description_line(string("You start with {0} Pickles per night.", returnVal.pickles_amount));
         
         if (returnVal.starting_power != backup.starting_power)
             add_description_line(string("You start each night with {0}% power.", returnVal.starting_power));
