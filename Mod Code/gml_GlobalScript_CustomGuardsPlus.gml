@@ -478,6 +478,18 @@ function set_guard_parameters(arg0 = global.Guard)
         mary_mechanic: false,
         eliz_mechanic: false,
         obscure_cameras: false,
+        mimic_ball_price: 0,
+        prize_price: 5,
+        rewind_price: 5,
+        battery_price: 10,
+        snowcone_price: 10,
+        g_cupcake_price: 15,
+        ar_mask_price: 15,
+        laserdoor_price: 20,
+        beartrap_price: 25,
+        deathcoin_price: 30,
+        distortion_price: 35,
+        pickles_price: 300,
         show_parameters: true,
         description: get_guard_true_description(arg0)
     };
@@ -714,6 +726,44 @@ function set_guard_parameters(arg0 = global.Guard)
             
             add_description_line(string("You can't buy from Mendo's shop: {0}.", and_string(names)));
         }
+
+        if (returnVal.mimic_ball_price != backup.mimic_ball_price && returnVal.mimic_ball_price >= 0)
+            add_description_line(string("Mimic Ball base price change to {0} Tokens.", returnVal.mimic_ball_price));
+
+        if (returnVal.prize_price != backup.prize_price && returnVal.prize_price >= 0)
+            add_description_line(string("King's Prize base price change to {0} Tokens.", returnVal.prize_price));
+
+        if (returnVal.rewind_price != backup.rewind_price && returnVal.rewind_price >= 0)
+            add_description_line(string("Rewind Clock base price change to {0} Tokens.", returnVal.rewind_price));
+
+        if (returnVal.battery_price != backup.battery_price && returnVal.battery_price >= 0)
+            add_description_line(string("Battery Pack base price change to {0} Tokens.", returnVal.battery_price));
+
+        if (returnVal.snowcone_price != backup.snowcone_price && returnVal.snowcone_price >= 0)
+            add_description_line(string("Snowcone base price change to {0} Tokens.", returnVal.snowcone_price));
+
+        if (returnVal.g_cupcake_price != backup.g_cupcake_price && returnVal.g_cupcake_price >= 0)
+            add_description_line(string("Golden Cupcake base price change to {0} Tokens.", returnVal.g_cupcake_price));
+
+        if (returnVal.ar_mask_price != backup.ar_mask_price && returnVal.ar_mask_price >= 0)
+            add_description_line(string("AR Mask base price change to {0} Tokens.", returnVal.ar_mask_price));
+
+        if (returnVal.laserdoor_price != backup.laserdoor_price && returnVal.laserdoor_price >= 0)
+            add_description_line(string("Laser Doors base price change to {0} Tokens.", returnVal.laserdoor_price));
+
+        if (returnVal.beartrap_price != backup.beartrap_price && returnVal.beartrap_price >= 0)
+            add_description_line(string("Beartrap base price change to {0} Tokens.", returnVal.beartrap_price));
+
+        if (returnVal.deathcoin_price != backup.deathcoin_price && returnVal.deathcoin_price >= 0)
+            add_description_line(string("Death Coin base price change to {0} Tokens.", returnVal.deathcoin_price));
+
+        if (returnVal.distortion_price != backup.distortion_price && returnVal.distortion_price >= 0)
+            add_description_line(string("Distortion Clock base price change to {0} Tokens.", returnVal.distortion_price));
+        
+        if (returnVal.pickles_price > 300)
+            add_description_line(string("Pickles base price change to {0} Tokens.", returnVal.pickles_price));
+        else if (returnVal.pickles_price < 300)
+            add_description_line("Nice Try");
         
         if (returnVal.starting_power != backup.starting_power)
             add_description_line(string("You start each night with {0}% power.", returnVal.starting_power));
@@ -795,8 +845,7 @@ function set_guard_parameters(arg0 = global.Guard)
             else
                 add_description_line(string("Time progresses at {0}x speed.", returnVal.time_rate));
         }
-            
-        
+
         if (returnVal.aggro_multiplier != backup.aggro_multiplier)
             add_description_line(string("Animatronics will be {0}x as aggressive.", returnVal.aggro_multiplier));
 

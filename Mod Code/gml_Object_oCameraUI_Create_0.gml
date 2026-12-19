@@ -83,7 +83,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Mimic Ball";
     Description = "Gives you a duplicate of the last purchased item. (INSTANT USE)";
-    Price = 0;
+    Price = global.GuardParameters.mimic_ball_price >= 0 ? global.GuardParameters.mimic_ball_price : 0;
     Stock = 1;
     MimicItem = "NONE";
 }
@@ -92,7 +92,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "King's Prize";
     Description = has_upgrade(UnknownEnum.Value_48) ? "Does something good! (INSTANT USE)" : "Does...something. (INSTANT USE)";
-    Price = has_upgrade(UnknownEnum.Value_48) ? 15 : 5;
+    Price = kingprize_prize(has_upgrade(UnknownEnum.Value_48));
     Stock = 5;
 }
 
@@ -100,7 +100,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Rewind Clock";
     Description = string("Winds the clock back {0}. (INSTANT USE)", speedup_seconds_string(60, true, false, false));
-    Price = 5;
+    Price = global.GuardParameters.rewind_price >= 0 ? global.GuardParameters.rewind_price : 5;
     Stock = 2;
 }
 
@@ -108,7 +108,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Battery Pack";
     Description = "Restores 10% of your power. (INSTANT USE)";
-    Price = 10;
+    Price = global.GuardParameters.battery_price >= 0 ? global.GuardParameters.battery_price : 10;
     Stock = 3;
 }
 
@@ -116,7 +116,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Snowcone";
     Description = string("Keeps the office at its lowest possible temperature for {0}. (CLICK TO USE)", speedup_seconds_string(60, true, true, false));
-    Price = 10;
+    Price = global.GuardParameters.snowcone_price >= 0 ? global.GuardParameters.snowcone_price : 10;
     Stock = 2;
 }
 
@@ -124,7 +124,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Golden Cupcake";
     Description = "Increases in value over time. Click it to sell it back for tokens. (CLICK TO USE)";
-    Price = 15;
+    Price = global.GuardParameters.g_cupcake_price >= 0 ? global.GuardParameters.g_cupcake_price : 15;
     Stock = 2;
 }
 
@@ -132,7 +132,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "AR Mask";
     Description = string("Will make all animatronics behave as if you have the mask on for {0}. (CLICK TO USE)", speedup_seconds_string(60, true, true, false));
-    Price = 15;
+    Price = global.GuardParameters.ar_mask_price >= 0 ? global.GuardParameters.ar_mask_price : 15;
     Stock = 2;
 }
 
@@ -140,7 +140,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Laser Doors";
     Description = string("Blocks off both doors for {0}. (CLICK TO USE)", speedup_seconds_string(60, true, true, false));
-    Price = 20;
+    Price = global.GuardParameters.laserdoor_price >= 0 ? global.GuardParameters.laserdoor_price : 20;
     Stock = 2;
 }
 
@@ -148,7 +148,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Beartrap";
     Description = "Blocks and resets the next animatronic who tries to jumpscare you. (AUTOMATIC)";
-    Price = 25;
+    Price = global.GuardParameters.beartrap_price >= 0 ? global.GuardParameters.beartrap_price : 25;
     Stock = 1;
 }
 
@@ -156,7 +156,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Deathcoin";
     Description = "Completely deactivate an animatronic of your choice for the rest of the night. (CLICK TO USE)";
-    Price = 30;
+    Price = global.GuardParameters.deathcoin_price >= 0 ? global.GuardParameters.deathcoin_price : 30;
     Stock = 1;
 }
 
@@ -164,7 +164,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Distortion Clock";
     Description = string("Skip {0} of the night. (INSTANT USE)", AnHour);
-    Price = 35;
+    Price = global.GuardParameters.distortion_price >= 0 ? global.GuardParameters.distortion_price : 35;
     Stock = 2;
 }
 
@@ -172,7 +172,7 @@ with (instance_create_depth(x + 6 + ((instance_number(oCamButtonShopItem) % 6) *
 {
     Text = "Pickles";
     Description = "Happiness +1. (INSTANT USE)";
-    Price = 300;
+    Price = global.GuardParameters.pickles_price > 300 ? global.GuardParameters.pickles_price : 300;
     Stock = 1;
 }
 

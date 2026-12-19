@@ -642,6 +642,14 @@ function camera_viewed(arg0, arg1 = -1)
     }
 }
 
+function kingprize_prize(arg0)
+{
+    if (arg0)
+        return global.GuardParameters.prize_price > 0 ? global.GuardParameters.prize_price * 3 : 15;
+    else
+        return global.GuardParameters.prize_price > 0 ? global.GuardParameters.prize_price : 5;
+}
+
 function draw_on_cam(arg0, arg1)
 {
     if (camera_viewed(arg0, 0) || camera_viewed(arg0, 1))
