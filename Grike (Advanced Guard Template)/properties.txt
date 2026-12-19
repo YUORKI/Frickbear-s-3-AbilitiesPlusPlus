@@ -115,6 +115,7 @@
 		"eliz_mechanic":	     false,
 		"obscure_cameras":	     false,
 
+		"free_mendo":	     	     false,
 		"mimic_ball_price": 	     0,
         	"prize_price": 		     5,
         	"rewind_price": 	     5,
@@ -128,7 +129,8 @@
         	"distortion_price": 	     35,
         	"pickles_price": 	     300,
 
-        	"prize_amount": 	     5,
+        	"unlimited_mendo":	     false,
+		"prize_amount": 	     5,
         	"rewind_amount": 	     2,
         	"battery_amount": 	     3,
         	"snowcone_amount": 	     2,

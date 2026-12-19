@@ -1,10 +1,13 @@
-if ((global.Cheats[UnknownEnum.Value_3] || guard_ability(UnknownEnum.Value_23)) && Text != "High-Quality Lumber")
+if ((global.Cheats[UnknownEnum.Value_3] || global.GuardParameters.unlimited_mendo || guard_ability(UnknownEnum.Value_23)) && Text != "High-Quality Lumber")
 {
     if (global.Cheats[UnknownEnum.Value_3])
         Price = 0;
     
     Stock = 99;
 }
+
+if (global.GuardParameters.free_mendo)
+    Price = 0;
 
 AlteredPrice = Price;
 

@@ -478,6 +478,7 @@ function set_guard_parameters(arg0 = global.Guard)
         mary_mechanic: false,
         eliz_mechanic: false,
         obscure_cameras: false,
+        free_mendo: false,
         mimic_ball_price: 0,
         prize_price: 5,
         rewind_price: 5,
@@ -490,6 +491,7 @@ function set_guard_parameters(arg0 = global.Guard)
         deathcoin_price: 30,
         distortion_price: 35,
         pickles_price: 300,
+        unlimited_mendo: false,
         prize_amount: 5,
         rewind_amount: 2,
         battery_amount: 3,
@@ -738,6 +740,9 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("You can't buy from Mendo's shop: {0}.", and_string(names)));
         }
 
+        if (returnVal.free_mendo != backup.free_mendo)
+            add_description_line("Items from Mendo's shop are free.");
+
         if (returnVal.mimic_ball_price != backup.mimic_ball_price && returnVal.mimic_ball_price >= 0)
             add_description_line(string("Mimic Ball base price change to {0} Tokens.", returnVal.mimic_ball_price));
 
@@ -775,6 +780,9 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("Pickles base price change to {0} Tokens.", returnVal.pickles_price));
         else if (returnVal.pickles_price < 300)
             add_description_line("Nice Try");
+
+        if (returnVal.unlimited_mendo != backup.unlimited_mendo)
+            add_description_line("Items from Mendo's shop are in unlimited supply.");
 
         if (returnVal.prize_amount != backup.prize_amount && returnVal.prize_amount > 0)
             add_description_line(string("You start with {0} King's Prize(s) per night.", returnVal.prize_amount));

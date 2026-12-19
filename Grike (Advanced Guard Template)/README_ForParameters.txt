@@ -195,6 +195,12 @@
 "show_parameters": 	     
 	Shows all the changed parameters on the select menu. Disable it if you want to have a cleaner description, so you can add a custom one for the ability your guard has.
 
+"free_mendo":
+	If set to true, Items from Mendo's shop are free.
+
+"unlimited_mendo":
+	If set to true, Items from Mendo's shop are in unlimited supply.
+
 "X_price" (mimic_ball, prize, rewind, battery, snowcone, g_cupcake, ar_mask, laserdoor, beartrap, deathcoin, distortion, pickles):
 	Changes the price of x item in Mendo's Shop, cannot go lower than 0.
 
