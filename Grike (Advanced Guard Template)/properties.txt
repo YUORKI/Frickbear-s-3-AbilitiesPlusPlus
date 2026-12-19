@@ -115,6 +115,7 @@
 		"eliz_mechanic":	     false,
 		"obscure_cameras":	     false,
 
+		"exponen_mendo": 	     false,
 		"free_mendo":	     	     false,
 		"mimic_ball_price": 	     0,
         	"prize_price": 		     5,

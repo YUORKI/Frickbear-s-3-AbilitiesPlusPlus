@@ -479,6 +479,7 @@ function set_guard_parameters(arg0 = global.Guard)
         eliz_mechanic: false,
         obscure_cameras: false,
         free_mendo: false,
+        exponen_mendo: false,
         mimic_ball_price: 0,
         prize_price: 5,
         rewind_price: 5,
@@ -780,6 +781,9 @@ function set_guard_parameters(arg0 = global.Guard)
             add_description_line(string("Pickles base price change to {0} Tokens.", returnVal.pickles_price));
         else if (returnVal.pickles_price < 300)
             add_description_line("Nice Try");
+
+        if (returnVal.exponen_mendo != backup.exponen_mendo)
+            add_description_line("Items from Mendo's shop get exponentially more expensive for each one purchased.");
 
         if (returnVal.unlimited_mendo != backup.unlimited_mendo)
             add_description_line("Items from Mendo's shop are in unlimited supply.");

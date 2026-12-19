@@ -57,7 +57,7 @@ if (place_meeting(x, y, oMouseHitbox))
             Stock--;
             global.Tokens -= AlteredPrice;
             
-            if (guard_ability(UnknownEnum.Value_23))
+            if (guard_ability(UnknownEnum.Value_23) || global.GuardParameters.exponen_mendo)
                 Price = round(Price * 1.25);
             
             if (Text == "Mimic Ball")

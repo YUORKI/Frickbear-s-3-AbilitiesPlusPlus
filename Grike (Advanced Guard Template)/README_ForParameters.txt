@@ -201,6 +201,9 @@
 "unlimited_mendo":
 	If set to true, Items from Mendo's shop are in unlimited supply.
 
+"exponen_mendo":
+	If set to true, Items from Mendo's shop get exponentially more expensive for each one purchased.
+
 "X_price" (mimic_ball, prize, rewind, battery, snowcone, g_cupcake, ar_mask, laserdoor, beartrap, deathcoin, distortion, pickles):
 	Changes the price of x item in Mendo's Shop, cannot go lower than 0.
 
