@@ -115,6 +115,13 @@ with (Head)
             AggroLevel -= (1 / HitsToBottom);
             KillFrames = 0;
             Ballz--;
+            Def_Spring++;
+
+            if (Def_Spring > 10 && AggroLevel <= 0)
+            {
+                BlockedAnimatronic();
+                Def_Spring = 0;
+            }
             
             if (AggroLevel <= 0)
                 AggroLevel = -0.5;

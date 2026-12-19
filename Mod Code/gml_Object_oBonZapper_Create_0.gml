@@ -1,6 +1,7 @@
 event_inherited();
 x = 1344;
 y = 1272;
+Def_Bon = 0;
 
 for (var i = 0; i < round(9 / global.NightSpeedup); i++)
 {

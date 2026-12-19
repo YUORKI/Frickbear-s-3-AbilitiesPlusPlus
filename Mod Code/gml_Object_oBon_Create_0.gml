@@ -56,7 +56,7 @@ function when_zapped()
         if (Aggro > 0.8)
             audio_play_sound(SOUND_Impact, 10, false);
         
-        block_tokens();
+        block_tokens(,1);
         Aggro = -0.1;
     }
     else

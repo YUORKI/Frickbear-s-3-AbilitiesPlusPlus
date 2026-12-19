@@ -10,6 +10,7 @@ MoonYSpeed = 0;
 AnimMode = -1;
 WaitForLower = false;
 KillTimer = 0;
+Def_SunMoon = 0;
 
 enum UnknownEnum
 {

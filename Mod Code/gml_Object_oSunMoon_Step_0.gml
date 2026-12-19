@@ -42,6 +42,13 @@ if (BlindsOpen && !IgnitedFreddyFreeze && !global.PanelUp)
         AnimMode = -1;
         audio_play_sound(SOUND_Scrape, 5, false);
         KillTimer = 0;
+        Def_SunMoon++;
+
+        if (Def_SunMoon == 5)
+        {
+            BlockedAnimatronic(); 
+            Def_SunMoon = 0;
+        }            
     }
 }
 

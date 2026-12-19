@@ -16,6 +16,14 @@ if (RelativeMouseX >= -32 && RelativeMouseX < 32 && RelativeMouseY >= 50 && Rela
         audio_play_sound(oBon.SOUND_Error, 5, false);
         exit;
     }
+
+    Def_Bon++;
+
+    if (Def_Bon == 2)
+    {
+        Def_Bon = 0;
+        BlockedAnimatronic();
+    }
     
     with (oBon)
     {

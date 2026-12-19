@@ -223,7 +223,8 @@ function make_guess(arg0)
         WonGame = true;
         audio_play_sound(SOUND_Impact, 15, false);
         audio_play_sound(SOUND_Cheering, 12, false);
-        block_tokens(5);
+        block_tokens(5,1);
+        BlockedAnimatronic(); 
         GamesLeft--;
         
         if (global.DisabledTools.Fan)

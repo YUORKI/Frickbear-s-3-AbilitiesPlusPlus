@@ -82,6 +82,7 @@ if (Frame >= 0 && !Cleared)
     {
         Cleared = true;
         audio_play_sound(SOUND_Warning, 15, false);
+        BlockedAnimatronic();
         
         if (BallX < 320)
         {

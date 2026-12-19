@@ -32,6 +32,7 @@ with (Balls)
 }
 
 Ballz = 0;
+Def_Spring = 0;
 WaitForFlip = true;
 BallCounterOffset = 64;
 KillFrames = 0;
