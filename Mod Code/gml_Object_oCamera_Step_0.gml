@@ -271,7 +271,7 @@ else if (BossMode != UnknownEnum.Value_1)
 
 global.Temperature = clamp(global.Temperature, MinTemperature, 40);
 
-if (global.Cheats[UnknownEnum.Value_4])
+if (global.Cheats[UnknownEnum.Value_4] || global.GuardParameters.no_temperature)
     global.Temperature = min(global.Temperature, 0);
 
 if (global.Temperature >= 40 && !instance_exists(oJumpscare))

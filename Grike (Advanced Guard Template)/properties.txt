@@ -103,6 +103,7 @@
 		
 		"power_rate":                1,
 		"temperature_rate":          1,
+		"no_temperature":	     false,
         	"time_rate": 		     1,
 		"aggro_multiplier":          1,
 		"ai_limit":		     20,

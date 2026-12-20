@@ -469,6 +469,7 @@ function set_guard_parameters(arg0 = global.Guard)
         shop_discount: 1,
         power_rate: 1,
         temperature_rate: 1,
+        no_temperature: false,
         time_rate: 1,
         aggro_multiplier: 1,
         ai_limit: 20,
@@ -921,6 +922,9 @@ function set_guard_parameters(arg0 = global.Guard)
         
         if (returnVal.temperature_rate != backup.temperature_rate)
             add_description_line(string("Your temperature rises {0}x as fast.", returnVal.temperature_rate));
+
+        if (returnVal.no_temperature != backup.no_temperature)
+            add_description_line("Temperature is freezed for the entire run");
 
         if (returnVal.time_rate != backup.time_rate)
         {
