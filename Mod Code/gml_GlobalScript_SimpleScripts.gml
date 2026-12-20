@@ -230,7 +230,7 @@ function inventory_space()
 
 function has_upgrade(arg0, arg1 = true)
 {
-    if (eleanor_challenge_active(UnknownEnum.Value_12) && arg1)
+    if ((eleanor_challenge_active(UnknownEnum.Value_12) || global.GuardParameters.perma_d_upgrade) && arg1)
         return false;
     
     return array_contains(global.Upgrades, arg0);

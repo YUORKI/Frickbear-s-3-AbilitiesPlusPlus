@@ -433,6 +433,13 @@ function set_guard_parameters(arg0 = global.Guard)
 		perma_upsidedown: false,
         perma_flooded: false,
         perma_debt: false,
+        perma_half_games: false,
+		perma_prize: false,
+		perma_random: false,
+		perma_d_upgrade: false,
+		perma_scoretarget: false,
+		perma_revive: false,
+		perma_phony: false,
         debt_amount: 15,
         boosted_animatronics: [],
         boosted_shops: [],
@@ -649,6 +656,27 @@ function set_guard_parameters(arg0 = global.Guard)
 
         if (returnVal.perma_debt != backup.perma_debt)
             add_description_line("You will start the every round in token debt. Pay it off before 6 AM.");
+
+        if (returnVal.perma_half_games != backup.perma_half_games)
+            add_description_line("Half of your minigames are disabled for the entire run.");
+
+        if (returnVal.perma_prize != backup.perma_prize)
+            add_description_line("Prize King activates every so often for the entire run.");
+
+        if (returnVal.perma_random != backup.perma_random)
+            add_description_line("A random animatronic is added every night.");
+
+        if (returnVal.perma_d_upgrade != backup.perma_d_upgrade)
+            add_description_line("Upgrades are disabled for the entire run.");
+
+        if (returnVal.perma_scoretarget != backup.perma_scoretarget)
+            add_description_line("Beat Eleanor's high score every night.");
+
+        if (returnVal.perma_revive != backup.perma_revive)
+            add_description_line("Revive removed Animatronics every night.");
+
+        if (returnVal.perma_phony != backup.perma_phony)
+            add_description_line("Phony Boss is active for the entire run.");
 
         if (returnVal.debt_amount != backup.debt_amount)
             add_description_line(string("Felix's token debt is around -{0} tokens.", returnVal.debt_amount));

@@ -59,6 +59,13 @@
 		"perma_upsidedown":	     false,		
 		"perma_flooded":	     false,		
 		"perma_debt":	     	     false,
+		"perma_half_games":	     false,
+		"perma_prize":		     false,
+		"perma_random":		     false,
+		"perma_d_upgrade":	     false,
+		"perma_scoretarget":	     false,
+		"perma_revive":		     false,
+		"perma_phony":	     	     false,
 
 		"debt_amount":		     15,		
 

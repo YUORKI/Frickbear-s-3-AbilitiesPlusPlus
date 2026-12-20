@@ -57,6 +57,27 @@
 "perma_debt":
 	If set to True, you will start the every round in token debt.
 
+"perma_half_games":
+	If set to True, half of your minigames are disabled for the entire run.
+
+"perma_prize":
+	If set to True, Prize King activates every so often for the entire run.
+
+"perma_random":
+	If set to True, a random animatronic is added every night.
+
+"perma_d_upgrade":
+	If set to True, upgrades are disabled for the entire run.
+
+"perma_scoretarget":
+	If set to True, beat Eleanor's high score every night.
+
+"perma_revive":
+	If set to True, revive removed Animatronics every night.
+
+"perma_phony":
+	If set to True, Phony Boss is active for the entire run.
+
 "debt_amount"
 	Changes the amount of debt you have when Eleanor's debt challenge / perma_debt is active, only round and positive numbers. 
 

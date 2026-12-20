@@ -1,5 +1,5 @@
 event_inherited();
-var FredbearMode = eleanor_challenge_active(UnknownEnum.Value_7) || array_contains(global.AllTimeSalvages, UnknownEnum.Value_127);
+var FredbearMode = eleanor_challenge_active(UnknownEnum.Value_7) || global.GuardParameters.perma_phony || array_contains(global.AllTimeSalvages, UnknownEnum.Value_127);
 
 if (FredbearMode)
 {

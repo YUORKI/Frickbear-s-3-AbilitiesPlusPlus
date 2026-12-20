@@ -25,7 +25,7 @@ if (global.Night == 6 || global.Night == "Custom")
     }
 }
 
-var FredbearMode = (eleanor_challenge_active(UnknownEnum.Value_7) || array_contains(global.AllTimeSalvages, UnknownEnum.Value_127)) && global.Night == "Endless";
+var FredbearMode = (eleanor_challenge_active(UnknownEnum.Value_7) || global.GuardParameters.perma_phony || array_contains(global.AllTimeSalvages, UnknownEnum.Value_127)) && global.Night == "Endless";
 
 if (global.Cheats[UnknownEnum.Value_7])
     FredbearMode = true;
@@ -312,7 +312,7 @@ if (global.Night == "Endless")
             array_push(ActivationsAtStart, Salvages[i]);
     }
     
-    if (eleanor_challenge_active(UnknownEnum.Value_16))
+    if (eleanor_challenge_active(UnknownEnum.Value_16) || global.GuardParameters.perma_revive)
     {
         Salvages = global.EndlessInventory.WhackedChars;
         
@@ -341,7 +341,7 @@ if (eleanor_challenge_active(UnknownEnum.Value_9))
     global.Timer -= speedup_seconds(60);
 }
 
-if (eleanor_challenge_active(UnknownEnum.Value_11))
+if (eleanor_challenge_active(UnknownEnum.Value_11) || global.GuardParameters.perma_random)
     instance_create_layer(-99, -99, "Room", oRandomAnimatronicSummoner);
 
 WetMode = eleanor_challenge_active(UnknownEnum.Value_13) || global.GuardParameters.perma_flooded;

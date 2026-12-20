@@ -3,7 +3,7 @@ y = 585;
 image_index = Frame / 2;
 
 if (Frame == 0)
-    reverb_sound(sfxFredbearGrowl2, 0, -200, false, eleanor_challenge_active(UnknownEnum.Value_7) ? 1 : 2);
+    reverb_sound(sfxFredbearGrowl2, 0, -200, false, (eleanor_challenge_active(UnknownEnum.Value_7) || global.GuardParameters.perma_phony) ? 1 : 2);
 
 Frame++;
 

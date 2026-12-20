@@ -324,7 +324,7 @@ if (array_length(AvailableMinigames) < 16 && has_upgrade(UnknownEnum.Value_56))
     array_push(AvailableMinigames, FlashcartGame);
 }
 
-var MinigamesToDisable = eleanor_challenge_active(UnknownEnum.Value_3) ? ceil(array_length(AvailableMinigames) / 2) : 0;
+var MinigamesToDisable = (eleanor_challenge_active(UnknownEnum.Value_3) || global.GuardParameters.perma_half_games) ? ceil(array_length(AvailableMinigames) / 2) : 0;
 var DisableTarget = 0;
 
 repeat (MinigamesToDisable)
@@ -338,7 +338,7 @@ repeat (MinigamesToDisable)
 
 var EleanorMinigame = 0;
 
-if (eleanor_challenge_active(UnknownEnum.Value_14))
+if (eleanor_challenge_active(UnknownEnum.Value_14) || global.GuardParameters.perma_scoretarget)
     instance_create_depth(0, 0, 0, oEleanor_ScoreTracker);
 
 MinigameDescriptionText = "Select a game from the menu above!";

@@ -8,7 +8,7 @@ if (Freeze == 0)
     if (global.Night == "Custom" && global.Route != UnknownEnum.Value_0)
         BossTimer += 0.016666666666666666;
     
-    if ((floor(global.Timer) % 30) == 0 && eleanor_challenge_active(UnknownEnum.Value_10) && !instance_exists(oShopItem_KingsPrize))
+    if ((floor(global.Timer) % 30) == 0 && (eleanor_challenge_active(UnknownEnum.Value_10) || global.GuardParameters.perma_prize) && !instance_exists(oShopItem_KingsPrize))
         instance_create_depth(320, -32, 0, oShopItem_KingsPrize);
     
     var SE1 = 1000;
