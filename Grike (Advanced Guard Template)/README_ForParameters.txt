@@ -162,8 +162,14 @@
 "power_rate":
 	The rate at which your power decreases during nights.
 
+"no_power":
+	If set to True, the power is set to unlimited.
+
 "temperature_rate":
 	The rate at which your temperature increases during nights.
+
+"no_temperature":
+	If set to True, the temperature is frozen.
 
 "time_rate":
 	The rate at which time passes during nights. (Mary's ability isn't affected by it)

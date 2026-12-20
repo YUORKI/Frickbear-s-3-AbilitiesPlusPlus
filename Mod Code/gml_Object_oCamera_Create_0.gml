@@ -170,7 +170,7 @@ FlashlightPower = 1;
 AggroMultiplier = global.GuardParameters.aggro_multiplier;
 InfinitePowerCutoffTime = 0;
 
-if (global.Cheats[UnknownEnum.Value_2])
+if (global.Cheats[UnknownEnum.Value_2] || global.GuardParameters.no_power)
     InfinitePowerCutoffTime = infinity;
 
 Freeze = false;

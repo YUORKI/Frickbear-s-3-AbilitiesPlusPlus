@@ -102,6 +102,7 @@
 		"shop_discount":             1,
 		
 		"power_rate":                1,
+		"no_power":		     false,
 		"temperature_rate":          1,
 		"no_temperature":	     false,
         	"time_rate": 		     1,

@@ -470,6 +470,7 @@ function set_guard_parameters(arg0 = global.Guard)
         power_rate: 1,
         temperature_rate: 1,
         no_temperature: false,
+        no_power: false,
         time_rate: 1,
         aggro_multiplier: 1,
         ai_limit: 20,
@@ -925,6 +926,9 @@ function set_guard_parameters(arg0 = global.Guard)
 
         if (returnVal.no_temperature != backup.no_temperature)
             add_description_line("Temperature is freezed for the entire run");
+
+        if (returnVal.no_power != backup.no_power)
+            add_description_line("Unlimited power for the entire run");
 
         if (returnVal.time_rate != backup.time_rate)
         {
