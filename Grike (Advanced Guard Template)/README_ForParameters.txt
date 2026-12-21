@@ -187,10 +187,13 @@
 	The amount to increase your nightly quota by. Determines the amount of animatronics you need to select each round past Round 1. Can be negative.
 
 "point_goal_base":
-	Only used for abilities 8 (The Boss), 19 (Sally) and 30; Determines your base point quota. Can be negative.
+	Only used for abilities 8 (The Boss), 19 (Sally); Determines your base point quota. Can be negative.
 
 "point_goal_nightly":
-	Only used for abilities 8 (The Boss), 19 (Sally) and 30; Determines how much your point quota increases each round. Can be negative.
+	Only used for abilities 8 (The Boss), 19 (Sally); Determines how much your point quota increases each round. Can be negative.
+
+"panic_immune_limit":
+	Only used for abilities 29; Determines the temperature limit of your immunity. Can be negative.
 
 "randomize_minigames":
 	Determines if your set of minigames is set or randomized (like Sally) each round. If set to false, all minigames will be set even if using Sally's ability.
@@ -365,7 +368,7 @@ GUARD ABILITIES:
 26. All animatronics' salvage values are equalized.
 27. Your ability is randomized each round.
 28. You may freely pick between any bonus ability at the start of your run.
-29. The temperature meter is replaced by a panic meter. Your panic increases when dealing with animatronics, and can be decreased by using your mask.
+29. You're immune to jumpscares, but only if the panic meter isn't on the red.
 30. (WIP) The night will not end until you've fend off animatronics a certain amount of times. The amount needed increases each round. (The puppet can be "fended off" when the box starts running out.)
 
 
