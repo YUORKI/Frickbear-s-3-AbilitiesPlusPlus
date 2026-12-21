@@ -34,7 +34,7 @@ if (Open)
 {
     BlindStretch += ((0.85 - BlindStretch) / 5);
     
-    if (guard_ability(UnknownEnum.Value_18) || global.GuardParameters.string_mechanic || array_contains(global.GuardParameters.temperature_tools, 7))
+    if (guard_ability(UnknownEnum.Value_18)  || guard_ability(UnknownEnum.Value_29) || global.GuardParameters.string_mechanic || array_contains(global.GuardParameters.temperature_tools, 7))
         global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
 
     if (array_contains(global.GuardParameters.energy_tools, 7))
@@ -51,5 +51,6 @@ ForcedOpen = false;
 
 enum UnknownEnum
 {
-    Value_18 = 18
+    Value_18 = 18,
+    Value_29 = 29
 }

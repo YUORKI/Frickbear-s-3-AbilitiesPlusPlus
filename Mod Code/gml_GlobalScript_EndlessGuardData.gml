@@ -156,7 +156,7 @@ function get_guard_true_description(arg0, arg1 = true)
             return "Items from Mendo's shop are in unlimited supply, but get exponentially more expensive for each one purchased.";
 
         case UnknownEnum.Value_29:
-            return "The temperature meter is replaced by a panic meter. Your panic increases when dealing with animatronics, and can be decreased by using your mask.";
+            return "You're immune to jumpscares, but only if the panic meter isn't on the red.";
 
         case UnknownEnum.Value_30:
             return "(WIP) The night will not end until you've fend off animatronics a certain amount of times. The amount needed increases each round.";

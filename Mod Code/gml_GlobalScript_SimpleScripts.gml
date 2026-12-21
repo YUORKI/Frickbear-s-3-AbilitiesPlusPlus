@@ -33,26 +33,6 @@ function round_step(arg0, arg1)
     return round(arg0 / arg1) * arg1;
 }
 
-function set_point_goal_base(arg0)
-{
-    if (arg0 == UnknownEnum.Value_8) 
-        return 35 
-    else if(arg0 == UnknownEnum.Value_30)  
-        return 4
-    else
-        return 50
-}
-
-function set_point_goal_nightly(arg0)
-{
-    if (arg0 == UnknownEnum.Value_8) 
-        return 5 
-    else if(arg0 == UnknownEnum.Value_30)  
-        return 2
-    else
-        return 0
-}
-
 function BlockedAnimatronic()
 {
     if (guard_ability(UnknownEnum.Value_30))
@@ -238,6 +218,8 @@ function has_upgrade(arg0, arg1 = true)
 
 function immune_to_jumpscares()
 {
+    immune_heat = clamp(global.GuardParameters.panic_immune_limit, -39, 39)
+
     if (global.Cheats[UnknownEnum.Value_5])
         return true;
     
@@ -246,6 +228,9 @@ function immune_to_jumpscares()
         if (oShopItemUltra_GiftBox.Active)
             return true;
     }
+
+    if (global.Temperature <= immune_heat && guard_ability(UnknownEnum.Value_29))
+        return true;
     
     return false;
 }

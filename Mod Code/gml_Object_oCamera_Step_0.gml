@@ -118,7 +118,7 @@ if (Freeze == 0)
     if (!global.Fan)
         audio_stop_sound(sfxFan);
 
-    if ((guard_ability(UnknownEnum.Value_29) || array_contains(global.GuardParameters.temperature_tools, 6)) && global.MaskDown)
+    if (array_contains(global.GuardParameters.temperature_tools, 6) && global.MaskDown)
         global.Temperature -= ((oCamera.FanSpeed * 8) / 60);
 
     if (input_check_pressed(UnknownEnum.Value_7) && !(global.CamUp || HandheldUp || array_contains(global.GuardParameters.disabled_tools, 6)))
@@ -274,7 +274,7 @@ global.Temperature = clamp(global.Temperature, MinTemperature, 40);
 if (global.Cheats[UnknownEnum.Value_4] || global.GuardParameters.no_temperature)
     global.Temperature = min(global.Temperature, 0);
 
-if (global.Temperature >= 40 && !instance_exists(oJumpscare))
+if (global.Temperature >= 40 && !instance_exists(oJumpscare) && !guard_ability(UnknownEnum.Value_29))
 {
     if (BossMode == UnknownEnum.Value_1)
         jumpscare(UnknownEnum.Value_121, 0);
